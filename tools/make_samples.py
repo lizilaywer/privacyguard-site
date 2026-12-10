@@ -395,7 +395,7 @@ def build_dossier(path, regions_path):
     doc.set_metadata({"title": "刑事卷宗节选（虚构演示）", "author": "PrivacyGuard 虚构演示样例", "producer": "PrivacyGuard demo"})
     doc.save(path, garbage=4, deflate=True)
     doc.close()
-    Path(regions_path).write_text(json.dumps(regions, ensure_ascii=False, indent=1), encoding="utf-8")
+    Path(regions_path).write_text(json.dumps(regions, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
 
 # ---------- 房屋租赁合同（Word） ----------
@@ -457,7 +457,7 @@ if __name__ == "__main__":
     build_complaint(complaint)
     build_dossier(dossier, regions)
     build_lease(lease)
-    (OUT / "fictional_entities.json").write_text(json.dumps(entities(), ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT / "fictional_entities.json").write_text(json.dumps(entities(), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     for path in (complaint, dossier, lease, regions):
         print(path.name, path.stat().st_size)
     print("ID", ID_ZHANG, ID_WANG, ID_ZHAO, ID_CHEN, "| CARD", CARD_A, CARD_B, CARD_C, "| USCC", CODE_A)

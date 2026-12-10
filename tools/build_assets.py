@@ -190,7 +190,7 @@ if __name__ == "__main__":
         (CAPTURE / "stage_geometry.json").write_text(json.dumps(
             {"note": "画框演示画面 1330x455 里“张伟华”方框的位置（%），由实拍时的缩放比例换算；"
                      "四边依次是 left / top / right / bottom", "box": box},
-            ensure_ascii=False, indent=2), encoding="utf-8")
+            ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
         print("stage box (%):", box)
 
     # 脱敏前 / 脱敏后：左为原始虚构样例，右为软件实际导出的结果
@@ -235,4 +235,4 @@ if __name__ == "__main__":
         "note": "全部为 PrivacyGuard v40.3.7 源码运行的 QWidget::grab 实拍（2160x1350, DPR 1.5）或其实际导出结果的页面渲染；"
                 "演示文档为脚本生成的虚构样例，不含任何真实案卷内容。after 与三分对比的处理后各图，"
                 "已校验不含样例中的任何敏感串。",
-        "assets": PROVENANCE}, ensure_ascii=False, indent=2), encoding="utf-8")
+        "assets": PROVENANCE}, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")

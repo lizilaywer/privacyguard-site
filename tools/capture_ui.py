@@ -1008,7 +1008,7 @@ def main():
         note(f"cleanup: {type(error).__name__}: {error}")
     pump(0.5)
     MANIFEST["outcome"] = outcome
-    (CAPTURE / "manifest.json").write_text(scrub(json.dumps(MANIFEST, ensure_ascii=False, indent=2)), encoding="utf-8")
+    (CAPTURE / "manifest.json").write_text(scrub(json.dumps(MANIFEST, ensure_ascii=False, indent=2)), encoding="utf-8", newline="\n")
     print(json.dumps(outcome, ensure_ascii=False, indent=1), flush=True)
     os._exit(0)
 
