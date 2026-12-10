@@ -270,6 +270,11 @@ python tools/docx/render_check.py docs/internal/PrivacyGuard官网设计计划�
 用自动流程自己的身份推送的提交不会再触发别的流程（GitHub 的防循环规则），所以同步流程在提交之后直接调用发布流程，
 而不是等推送事件。两个流程的文件都在 `.github/workflows/`，改之前先看一遍文件开头的说明。
 
+**「发布到 GitHub Pages」这一步失败时**，先看报错。如果是 `No artifacts named "github-pages" were found` 或
+`Multiple artifacts named "github-pages"`，那是 GitHub 上传文件环节的偶发毛病，和网站内容无关（2026-12-10 遇到过一回）。
+**不要点「Re-run failed jobs」**：重跑会再上传一份文件，于是报「同名文件有两份」而再次失败。
+改为手动运行一次「发布网站」，新的运行有自己的文件。这期间线上仍是上一次成功发布的内容，网站不受影响。
+
 ## 7. 环境依赖
 
 | 要做的事 | 需要 |
