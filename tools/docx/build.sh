@@ -59,6 +59,10 @@ render
 topdf
 
 step "补回转换器丢失的行尾标点"
+# 补字用的小字体由系统字体裁出来，不进仓库；缺了就先在本机生成一份
+if ! ls "$T"/fonts/*-punct.ttf >/dev/null 2>&1 && [ -n "${PYTHON_FONTTOOLS:-}" ]; then
+  "$PYTHON_FONTTOOLS" -X utf8 "$T/make_punct_fonts.py"
+fi
 "$PYTHON" -B "$T/repair_pdf.py" "$PDF" "$DOCX" --fix
 
 step "核对"

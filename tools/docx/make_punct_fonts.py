@@ -4,8 +4,12 @@ repair_pdf.py 补回 LibreOffice 丢失的行尾标点时，要往 PDF 里嵌入
 有十几 MB，所以预先裁成只含标点的小文件（每个一两 KB）：描出来的字形与文档里其他标点
 出自同一款字体，看不出差别。
 
-运行（需要 fontTools；fonts/ 下的文件已生成好，平时不用重跑）：
+运行（需要 fontTools）：
   <装有 fontTools 的 Python> -X utf8 tools/docx/make_punct_fonts.py
+
+字体文件不进仓库：微软雅黑、黑体是商业字体，裁出来的文件不能对外分发。
+换电脑或重新克隆之后，重建计划书之前先运行一次（tools/docx/build.sh 发现缺字体、
+并且配置了 PYTHON_FONTTOOLS 时会自动生成）。
 """
 from pathlib import Path
 

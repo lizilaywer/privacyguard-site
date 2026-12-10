@@ -26,4 +26,8 @@ capture/assets_unused/
 # 由系统字体裁出来的小字体：可由 tools/make_subset_fonts.py 重新生成，不对外分发
 capture/samples/_fonts/
 
+# 同样由系统字体裁出来（tools/docx/make_punct_fonts.py）。微软雅黑、黑体是商业字体，
+# 裁出来的文件不能对外分发，也不在 GPL-3.0 的授权范围内，所以不进仓库；换电脑后重新生成一次
+tools/docx/fonts/*.ttf
+
 # ---- 真实案卷永远不入库：网站示例一律用 capture/samples 里的虚构样例 ----

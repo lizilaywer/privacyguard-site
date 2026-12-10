@@ -161,6 +161,9 @@ def repair(pdf_path, lost, lines):
         for pno, line_no, ch in lost:
             _, box, span = lines[line_no]["chars"][-1]
             path = font_file(span["font"])
+            if not path.exists():
+                sys.exit(f"缺少补字用的小字体 {path.name}。它由系统字体裁出来、不进仓库，"
+                         "请先运行 make_punct_fonts.py（需要装有 fontTools 的 Python）生成。")
             color = span["color"]
             doc[pno].insert_text(
                 fitz.Point(box["bbox"][2] + 0.2, box["origin"][1]), ch,
