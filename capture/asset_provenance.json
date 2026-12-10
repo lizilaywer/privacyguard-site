@@ -1,0 +1,215 @@
+{
+  "note": "全部为 PrivacyGuard v40.3.7 源码运行的 QWidget::grab 实拍（2160x1350, DPR 1.5）或其实际导出结果的页面渲染；演示文档为脚本生成的虚构样例，不含任何真实案卷内容。after 与三分对比的处理后各图，已校验不含样例中的任何敏感串。",
+  "assets": [
+    {
+      "file": "hero-pdf.webp",
+      "w": 1800,
+      "h": 1125,
+      "kb": 49
+    },
+    {
+      "file": "hero-pdf-white.webp",
+      "w": 1800,
+      "h": 1125,
+      "kb": 48
+    },
+    {
+      "file": "hero-pdf-custom.webp",
+      "w": 1800,
+      "h": 1125,
+      "kb": 50
+    },
+    {
+      "file": "ui-search.webp",
+      "w": 1600,
+      "h": 1000,
+      "kb": 62
+    },
+    {
+      "file": "ui-grid.webp",
+      "w": 1600,
+      "h": 1000,
+      "kb": 51
+    },
+    {
+      "file": "ui-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kb": 43
+    },
+    {
+      "file": "ui-export-options.webp",
+      "w": 660,
+      "h": 570,
+      "kb": 32
+    },
+    {
+      "file": "ui-settings-rules.webp",
+      "w": 1015,
+      "h": 622,
+      "kb": 38
+    },
+    {
+      "file": "ui-extract.webp",
+      "w": 1600,
+      "h": 1000,
+      "kb": 36
+    },
+    {
+      "file": "ui-extract-reload.webp",
+      "w": 1600,
+      "h": 1000,
+      "kb": 66
+    },
+    {
+      "file": "ui-crop.webp",
+      "w": 1600,
+      "h": 1000,
+      "kb": 24
+    },
+    {
+      "file": "detail-seal.webp",
+      "w": 888,
+      "h": 555,
+      "kb": 10
+    },
+    {
+      "file": "card-word.webp",
+      "w": 890,
+      "h": 582,
+      "kb": 62
+    },
+    {
+      "file": "box-dialog.webp",
+      "w": 720,
+      "h": 645,
+      "kb": 28
+    },
+    {
+      "file": "stage-line-before.webp",
+      "w": 1330,
+      "h": 455,
+      "kb": 27
+    },
+    {
+      "file": "stage-line-after.webp",
+      "w": 1330,
+      "h": 455,
+      "kb": 28
+    },
+    {
+      "file": "stage-line-p2.webp",
+      "w": 510,
+      "h": 90,
+      "kb": 4
+    },
+    {
+      "file": "stage-dialog-0.webp",
+      "w": 720,
+      "h": 645,
+      "kb": 26
+    },
+    {
+      "file": "stage-dialog-1.webp",
+      "w": 720,
+      "h": 645,
+      "kb": 26
+    },
+    {
+      "file": "stage-dialog-2.webp",
+      "w": 720,
+      "h": 645,
+      "kb": 23
+    },
+    {
+      "file": "stage-dialog-3.webp",
+      "w": 720,
+      "h": 645,
+      "kb": 23
+    },
+    {
+      "file": "before-p1.webp",
+      "w": 1100,
+      "h": 1557,
+      "kb": 108
+    },
+    {
+      "file": "after-p1.webp",
+      "w": 1100,
+      "h": 1557,
+      "kb": 91
+    },
+    {
+      "file": "before-p2.webp",
+      "w": 1100,
+      "h": 1557,
+      "kb": 78
+    },
+    {
+      "file": "after-p2.webp",
+      "w": 1100,
+      "h": 1557,
+      "kb": 46
+    },
+    {
+      "file": "tri-orig-a.webp",
+      "w": 634,
+      "h": 134,
+      "kb": 5
+    },
+    {
+      "file": "tri-mask-a.webp",
+      "w": 634,
+      "h": 134,
+      "kb": 3
+    },
+    {
+      "file": "tri-repl-a.webp",
+      "w": 634,
+      "h": 134,
+      "kb": 4
+    },
+    {
+      "file": "tri-orig-b.webp",
+      "w": 534,
+      "h": 135,
+      "kb": 5
+    },
+    {
+      "file": "tri-mask-b.webp",
+      "w": 534,
+      "h": 135,
+      "kb": 3
+    },
+    {
+      "file": "tri-repl-b.webp",
+      "w": 534,
+      "h": 135,
+      "kb": 4
+    },
+    {
+      "file": "extract-src-1.webp",
+      "w": 440,
+      "h": 623,
+      "kb": 13
+    },
+    {
+      "file": "extract-src-3.webp",
+      "w": 440,
+      "h": 623,
+      "kb": 9
+    },
+    {
+      "file": "extract-src-4.webp",
+      "w": 440,
+      "h": 623,
+      "kb": 8
+    },
+    {
+      "file": "extract-out.webp",
+      "w": 660,
+      "h": 287,
+      "kb": 19
+    }
+  ]
+}

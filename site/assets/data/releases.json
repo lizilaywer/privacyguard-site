@@ -1,0 +1,40 @@
+{
+  "_comment": "上线后由同步脚本从 GitHub Releases 生成；本文件是原型阶段按 GitHub 实际内容手工整理的样例。",
+  "synced_at": "2026-12-09",
+  "latest": {
+    "tag": "v40.3.7",
+    "name": "PrivacyGuard v40.3.7",
+    "published_at": "2026-12-03",
+    "prerelease": false,
+    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.3.7",
+    "assets": {
+      "macos_arm64": {
+        "file": "PrivacyGuard-40.3.7-macOS-arm64-portable.zip",
+        "size": 324755018,
+        "sha256": "c3f371cba96ca2221fca4cd3c655ec6d0ba93e25ca1a9c5f9d8ce9a86cd0a8b1",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.3.7/PrivacyGuard-40.3.7-macOS-arm64-portable.zip",
+        "published_at": "2026-12-03",
+        "release_tag": "v40.3.7"
+      },
+      "windows_x64": {
+        "file": "PrivacyGuard-v40.3.7-Windows-Portable.zip",
+        "size": 375463980,
+        "sha256": "000fef7ac7dccbac3e60dc346f52f37c2d9f976fc3f3ce99beb56ae12cda702d",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.3.7-windows/PrivacyGuard-v40.3.7-Windows-Portable.zip",
+        "published_at": "2026-12-09",
+        "release_tag": "v40.3.7-windows",
+        "note": "v40.3.7 是不可变发布，补不了附件；Windows 便携版放在同一版本的单独发布里。"
+      }
+    }
+  },
+  "domestic_mirror": {
+    "status": "planned",
+    "note": "国内备用下载线路筹备中，确定后在这里补充地址与校验值。"
+  },
+  "releases": [
+    { "tag": "v40.3.7-windows", "name": "PrivacyGuard v40.3.7 · Windows 便携版", "published_at": "2026-12-09", "prerelease": false, "platforms": ["Windows x64"] },
+    { "tag": "v40.3.7", "name": "PrivacyGuard v40.3.7 | PDF 浏览与手势", "published_at": "2026-12-03", "prerelease": false, "platforms": ["macOS Apple Silicon"] },
+    { "tag": "v40.3.5", "name": "PrivacyGuard v40.3.5 | macOS 便携版与稳定性修复", "published_at": "2026-12-02", "prerelease": true, "withdrawn": true, "deleted": true, "platforms": ["macOS Apple Silicon"] },
+    { "tag": "v37.7.4", "name": "PrivacyGuard-v37.7.4-Windows&macOS", "published_at": "2026-04-30", "prerelease": false, "platforms": ["Windows x64", "macOS"] }
+  ]
+}

@@ -1,0 +1,11 @@
+# 多台电脑（Windows / macOS）共用：文本文件一律用 LF（签出时也不转成 CRLF），二进制文件不做任何转换
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.ttf binary
+*.zip binary

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>分享卡片 1200×630</title>
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; background: #f7f5f0; color: #15181d;
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  }
+  .bg { position: absolute; inset: 0;
+    background: radial-gradient(760px 440px at 94% -12%, rgba(37, 99, 235, .15), transparent 62%),
+                radial-gradient(560px 380px at -6% 34%, rgba(201, 55, 44, .1), transparent 62%); }
+  .copy { position: absolute; left: 76px; top: 84px; width: 660px; }
+  .pill { display: inline-flex; align-items: center; gap: 9px; padding: 7px 16px; border-radius: 999px; background: #fff;
+    border: 1px solid #e4e0d6; font-size: 18px; font-weight: 600; color: #2e333b; }
+  .pill i { width: 9px; height: 9px; border-radius: 50%; background: #0e9f6e; box-shadow: 0 0 0 4px #e7f6f0; }
+  h1 { margin: 26px 0 20px; font-size: 104px; line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+  h1 mark { background: linear-gradient(transparent 66%, #eef3ff 66%, #eef3ff 94%, transparent 94%); color: inherit; padding: 0 .04em; }
+  p { margin: 0; font-size: 27px; line-height: 1.65; color: #5a616c; }
+  .doc { position: absolute; width: 320px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(21, 24, 29, .12);
+    box-shadow: 0 30px 70px rgba(21, 24, 29, .28); background: #fff; }
+  .doc img { display: block; width: 100%; }
+  .doc--before { right: 262px; top: 86px; transform: rotate(-7deg); }
+  .doc--after { right: 92px; top: 62px; transform: rotate(6deg); }
+  .brand { position: absolute; left: 76px; bottom: 60px; display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; }
+  .brand img { width: 46px; height: 46px; border-radius: 12px; }
+  .brand small { font-size: 19px; font-weight: 500; color: #8b919c; }
+  .foot { position: absolute; left: 76px; bottom: 24px; font-size: 16px; color: #8b919c; }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="copy">
+    <span class="pill"><i></i>本地离线 · 文档不出本机</span>
+    <h1>先<mark>脱敏</mark>，<br>再上传。</h1>
+    <p>免费开源的 PDF / Word 文档脱敏与替换工具</p>
+  </div>
+  <div class="doc doc--before"><img src="assets/img/before-p1.webp" alt=""></div>
+  <div class="doc doc--after"><img src="assets/img/after-p1.webp" alt=""></div>
+  <div class="brand"><img src="assets/img/logo.png" alt="">脱敏卫士 <small>PrivacyGuard</small></div>
+  <div class="foot">示例文档为虚构内容</div>
+</body>
+</html>

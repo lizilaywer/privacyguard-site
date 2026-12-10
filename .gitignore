@@ -1,0 +1,29 @@
+# 这是公开仓库：放进去的文件全世界都看得到。拿不准的不要放——
+# 内部文档、真实案卷、密钥、本机路径一律不入库（规矩见 AGENTS.md）。
+
+# ---- 本机配置与临时文件 ----
+tools/local.env
+tools/__pycache__/
+*.pyc
+*.tmp.docx
+*.tmp.pdf
+~$*.docx
+~$*.pdf
+
+# ---- 内部文档：设计计划书及其源文件、构建中间文件 ----
+# 计划书里有对参考网站的点评、待拍板事项等内部内容，不进公开仓库。
+docs/internal/
+tools/docx/toc_entries.json
+tools/docx/toc_entries_check.json
+
+# ---- 过程文件：体量大或可重新生成，只留在本机；换电脑时随整个文件夹一起拷 ----
+archive/
+preview/
+capture/_*
+capture/*log.txt
+capture/assets_unused/
+
+# 由系统字体裁出来的小字体：可由 tools/make_subset_fonts.py 重新生成，不对外分发
+capture/samples/_fonts/
+
+# ---- 真实案卷永远不入库：网站示例一律用 capture/samples 里的虚构样例 ----
