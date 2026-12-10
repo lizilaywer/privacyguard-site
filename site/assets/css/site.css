@@ -131,7 +131,8 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 }
 .shot img { display: block; width: 100%; }
 .shot figcaption { padding: 11px 16px 12px; font-size: 14px; line-height: 1.6; color: var(--ink-3); background: var(--paper); border-top: 1px solid var(--line); }
-/* “虚构示例”标注：压在截图左下角，提醒图中的人物、单位、号码都是脚本生成的 */
+/* “虚构示例”标注：压在截图左下角，提醒图中的人物、单位、号码都是脚本生成的。
+   PDF 的演示写作“扫描件虚构示例”，Word 那张仍写“虚构示例” */
 .shot-img { position: relative; }
 .fic {
   position: absolute; left: 12px; bottom: 12px; z-index: 3; padding: 4px 11px; border-radius: 999px;
@@ -790,6 +791,8 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
   .stage { aspect-ratio: 100 / 106; }
   .stage-toggle { padding: 0 11px; font-size: 13px; }
   .hero-bar { gap: 8px; padding: 0 12px; font-size: 12.5px; }
+  /* 手机宽度：首屏角标写的是“扫描件虚构示例”，比原来宽，往左挪一点，免得压到页面标题的第一个字 */
+  .hero-shot .fic { left: 8px; }
   .float--colors, .ba-colors { padding: 13px 14px 12px; }
   .tri, .xflow { padding: 54px 14px 14px; }
   .tri > .fic, .xflow > .fic { top: 12px; left: 14px; }

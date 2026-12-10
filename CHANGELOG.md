@@ -16,7 +16,7 @@
 
 ## [未发布]
 
-「01 · 眼见为实」的遮罩颜色切换会改动线上网站，推送后生效；其余几项只是仓库里的工具和记录。
+「01 · 眼见为实」的遮罩颜色切换、PDF 演示的角标文字这两项会改动线上网站，推送后生效；其余几项只是仓库里的工具和记录。
 
 ### 新增
 
@@ -37,6 +37,10 @@
 
 ### 变更
 
+- 首页上 PDF 演示的角标从“虚构示例”改写“扫描件虚构示例”，共 13 处：首屏主图、对比图的两个页签、
+  三个旗舰功能的画面、五张功能卡片，提醒看的人这是扫描件 / PDF 的处理画面。
+  「Word 并排对照」的卡片和「为什么需要」里的示例文书不是 PDF 演示，仍写“虚构示例”。
+  手机宽度下首屏的角标往左挪了一点，免得压到页面标题。
 - 截图流水线多两个步骤 `export_colors`、`seal_colors`（`tools/capture_ui.py`）：把对比页两页的遮罩换成白色、
   深蓝再各导出一份，并与黑色那份逐页比对，确认只有颜色不同；`build_assets.py` 据此多生成 4 张图。
   软件界面没有变化时，补这几种颜色只需跑这两个步骤，不必整轮重拍。
@@ -64,6 +68,8 @@
   `site/assets/img/after-p1-white.webp`、`after-p1-custom.webp`、`after-p2-white.webp`、`after-p2-custom.webp`（新增）；
   `capture/export/after-text-white.pdf`、`after-text-custom.pdf`、`after-seal-white.pdf`、`after-seal-custom.pdf`（新增）；
   `capture/manifest.json`、`capture/asset_provenance.json`；`tools/capture_ui.py`、`tools/build_assets.py`
+- 角标文字：`site/index.html`、`tools/frag_features.html`、`site/assets/css/site.css`、`site/privacy.html`、`AGENTS.md`；
+  `site/download.html`（只是缓存键跟着变）
 
 ---
 
