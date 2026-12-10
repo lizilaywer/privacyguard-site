@@ -18,20 +18,36 @@
 
 不影响线上网站，只是仓库里的工具和记录。
 
+### 新增
+
+- 网站内容沿用软件的许可证：仓库加入 GNU GPL v3 全文（`LICENSE`），`README.md` 的「许可」一节写明授权范围。
+
 ### 修复
 
 - 计划书的逐段核对（`tools/docx/repair_pdf.py`）：某一段开头的几个字在全文里别处也出现过时，会把它对到错误的页、
   报一串「对不上」。现在在所有候选位置里取与段首连续对得上最多字的那一个。
 - 发布流程去掉「只有改到某些路径才运行」的条件，推送到 `main` 一律先检查再发布（新建仓库的第一次推送没有触发过）。
+- 重建计划书时缺少补字用的小字体，会在一长串报错里失败。现在 `build.sh` 在配了 `PYTHON_FONTTOOLS` 时自动生成；
+  没配就在补字那一步停下，并提示运行 `tools/docx/make_punct_fonts.py`。
 
 ### 变更
 
 - 计划书插图（`tools/docx/make_slices.py`）：编号改成跟随首页从上到下的顺序（功能区在「为什么需要」之前）；
   新增一张「国内下载与版本记录」；下载区和下载页的裁切范围按上线后的版面重新取。
+- `AGENTS.md` 写明两件事：官网在单独的项目对话里维护，软件仓库的对话不处理网站修改；
+  本机如有 AI 记忆交接包 `docs/internal/ai-memory/`，第一次接手时读一遍。
+- `docs/HANDBOOK.md`：补充标点小字体不进仓库、换电脑后怎么重新生成。
+
+### 移除
+
+- `tools/docx/fonts/` 下三个从系统字体裁出来的标点小字体不再进仓库。微软雅黑、黑体是商业字体，
+  裁出来的文件不能对外分发，也不在 GPL-3.0 的授权范围内。它们从来没有发布到线上（只有 `site/` 会发布）。
 
 ### 涉及文件
 
-- `tools/docx/repair_pdf.py`、`tools/docx/make_slices.py`、`.github/workflows/pages.yml`
+- `LICENSE`、`README.md`、`.gitignore`、`AGENTS.md`
+- `tools/docx/repair_pdf.py`、`tools/docx/make_slices.py`、`tools/docx/build.sh`、`tools/docx/make_punct_fonts.py`、
+  `tools/docx/fonts/`（移出）、`.github/workflows/pages.yml`
 - `docs/HANDBOOK.md`、`docs/DEVLOG.md`
 
 ---

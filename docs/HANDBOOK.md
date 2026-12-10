@@ -89,7 +89,7 @@ privacyguard-site/
 | `docx/build.sh` | 重建设计计划书的总入口（Git Bash） | 见第 7 节 |
 | `docx/lib.js` | 把 `plan.json` 渲染成 Word | Node + docx 库 |
 | `docx/toc_pages.py` | 回填目录的真实页码 | PyMuPDF |
-| `docx/repair_pdf.py`、`docx/make_punct_fonts.py`、`docx/fonts/` | 补回 LibreOffice 转 PDF 时丢的行尾标点 | PyMuPDF；生成字体要 fontTools |
+| `docx/repair_pdf.py`、`docx/make_punct_fonts.py`、`docx/fonts/` | 补回 LibreOffice 转 PDF 时丢的行尾标点。`docx/fonts/` 里是裁出来的标点小字体，**不进仓库**，见 4.8 | PyMuPDF；生成字体要 fontTools |
 | `docx/make_slices.py` | 从整屏截图裁出计划书插图 | Pillow |
 | `docx/render_check.py` | 把 PDF 渲染成图，逐页目检 | PyMuPDF |
 
@@ -102,7 +102,7 @@ privacyguard-site/
 | `capture/export/` | 软件对样例的实际导出结果 |
 | `capture/manifest.json`、`asset_provenance.json`、`stage_geometry.json` | 素材清单：每张图是哪一步拍的、每张配图来自哪张原图 |
 | `capture/_…`、`capture/*log.txt`、`capture/assets_unused/` | 过程文件和暂不用的图，不进仓库 |
-| `docs/internal/` | `PrivacyGuard官网设计计划书.docx`、`.pdf` 和源文件 `plan.json`。含内部内容，不进仓库 |
+| `docs/internal/` | `PrivacyGuard官网设计计划书.docx`、`.pdf` 和源文件 `plan.json`；AI 记忆交接包 `ai-memory/`。含内部内容，不进仓库 |
 | `preview/v2/` | 首页和下载页的逐屏验收截图（桌面 1440×1800、手机 390×1700），也是计划书插图的来源 |
 | `preview/slices/` | 计划书插图 |
 | `archive/` | 每次大改之前的留档：`V1.0`、`V1.1-pre-fontfix`、`V1.2-pre-motion`、`V1.2-pre-launch` |
@@ -231,6 +231,10 @@ python tools/docx/render_check.py docs/internal/PrivacyGuard官网设计计划�
 - `render_check.py` 的页码是**物理页**（含封面和目录），多页写成一个逗号分隔的参数。
 - LibreOffice 转 PDF 会丢个别行尾的悬挂标点，`build.sh` 最后由 `repair_pdf.py` 逐段核对并补回；
   交付前仍要逐段比对文字。
+- 补字用的小字体（`tools/docx/fonts/`）**不进仓库**：它是从系统的微软雅黑、黑体裁出来的，商业字体的衍生文件不能对外分发。
+  `build.sh` 发现缺字体时，如果 `tools/local.env` 配了 `PYTHON_FONTTOOLS`，会自动用 `make_punct_fonts.py` 生成一份；
+  没配就在补字那一步停下并提示。这时手动运行一次
+  `<装有 fontTools 的 Python> -X utf8 tools/docx/make_punct_fonts.py`，再重跑 `build.sh`。
 - 目录树这类等宽的行别太长：中文说明控制在 20 个字左右，超了会在 PDF 里折行。正文里能不放长网址就不放，
   它会把上一行的字距拉得很开。
 - 写进文档的数字和事实，落笔前逐项回查。
@@ -282,9 +286,10 @@ python tools/docx/render_check.py docs/internal/PrivacyGuard官网设计计划�
 ## 8. 换电脑，或者多人（多个助手）同时改
 
 - **每台电脑一份克隆**：`git clone https://github.com/lizilaywer/privacyguard-site.git`。
-- 不进仓库的东西不在克隆里：`docs/internal/`（计划书）、`preview/`、`archive/`、`tools/local.env`。
-  要带走就从旧电脑拷过去，或者干脆把整个项目文件夹拷过去。
-  `capture/_sandbox/` 里是临时下载的安装包（约 700MB），不用拷。
+- 不进仓库的东西不在克隆里：`docs/internal/`（计划书和 `plan.json`、AI 记忆交接包 `ai-memory/`）、`preview/`、`archive/`、
+  `tools/local.env`。要带走就从旧电脑拷过去，或者干脆把整个项目文件夹拷过去。
+  `capture/_sandbox/` 里是临时下载的安装包（约 700MB），不用拷；`tools/docx/fonts/` 和 `capture/samples/_fonts/`
+  是由系统字体裁出来的小字体，换电脑后在本机重新生成（见 4.7、4.8）。
 - 行尾已经由 `.gitattributes` 统一成 LF，Windows 和 macOS 都不用再设置；不要打开 `core.autocrlf`。
 - **同一个项目文件夹，同一时间只让一个助手改。** 两个助手同时改同一个文件夹，会互相覆盖对方的文件。
   另一个助手应当在自己的一份克隆里改，开始前先 `git pull --ff-only`。
