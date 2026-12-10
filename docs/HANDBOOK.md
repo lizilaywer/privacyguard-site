@@ -99,7 +99,7 @@ privacyguard-site/
 |---|---|
 | `capture/raw/` | 软件实拍原图。都是只渲染软件自身窗口得到的 |
 | `capture/samples/` | 虚构样例文档和 `fictional_entities.json`（全部虚构信息的清单） |
-| `capture/export/` | 软件对样例的实际导出结果 |
+| `capture/export/` | 软件对样例的实际导出结果。`after-text`、`after-seal` 各有黑（不带后缀）、`-white`、`-custom` 三种遮罩颜色，对应首页对比页的三种颜色 |
 | `capture/manifest.json`、`asset_provenance.json`、`stage_geometry.json` | 素材清单：每张图是哪一步拍的、每张配图来自哪张原图 |
 | `capture/_…`、`capture/*log.txt`、`capture/assets_unused/` | 过程文件和暂不用的图，不进仓库 |
 | `docs/internal/` | `PrivacyGuard官网设计计划书.docx`、`.pdf` 和源文件 `plan.json`；AI 记忆交接包 `ai-memory/`。含内部内容，不进仓库 |
@@ -196,7 +196,7 @@ python tools/check_site.py
 ```bash
 python tools/make_subset_fonts.py     # 先裁字体（要用装有 fontTools 的 Python，见 local.env 的 PYTHON_FONTTOOLS）
 python tools/make_samples.py          # 生成虚构样例文档
-python tools/capture_ui.py            # 驱动软件截图，16 步约 13 分钟；可以只传步骤名重拍一部分
+python tools/capture_ui.py            # 驱动软件截图并导出对比页用的文件，18 步、十几分钟；可以只传步骤名重拍一部分
 python tools/build_assets.py          # 生成 site/assets/img/（会先删掉旧的 .webp）
 python tools/splice.py                # 功能区重新拼进首页
 python tools/bump_cache.py            # 升缓存键
@@ -214,6 +214,10 @@ bash tools/docx/build.sh              # 重建计划书
 - 临时写 `import main` 的脚本，同样要先把配置路径指到沙箱，并按「fitz / cv2 先于 Qt」的顺序导入，
   否则 onnxruntime 会初始化失败。
 - `capture_ui.py` 结束时 `outside_masks` 必须为空，否则截图不能用。
+- **只重拍一部分时**（例如 `capture_ui.py home export_colors seal_colors`），这一轮的记录会并进上一轮的
+  `capture/manifest.json`，没重拍的步骤沿用上一轮的记录，清单里的 `partial` 记下这次跑了哪些步骤
+  （`home` 每次都会跑，并重拍 `01-home.png`）。软件界面没有变化、只是要补对比页「遮罩颜色」用的导出件时，
+  跑这三个步骤再跑 `build_assets.py` 就够了；每个换颜色的导出件都会自动与黑色那份比对，只差颜色才算通过。
 - 改了首屏要重拍首屏相关的截图；改了导航或共用样式，桌面端的截图每张顶部都有吸顶导航，要全部重拍。
 - 换了图但文件名没变，浏览器会显示缓存里的旧图：升缓存键，或在图片地址后面临时加 `?r=时间戳`。
 - `capture/manifest.json` 会进公开仓库，`capture_ui.py` 写它之前会把本机路径换成占位符；换电脑后留意一下。

@@ -164,38 +164,59 @@
     window.addEventListener('load', function () { window.setTimeout(runProgress, 500); });
   }
 
-  /* 首屏：遮罩颜色（黑 / 白 / 自选）。三张图都是软件实拍，点选后换成对应的一张 */
-  var heroImage = doc.querySelector('[data-hero-img]');
-  var colorGroup = doc.querySelector('.float--colors');
-  if (heroImage && colorGroup) {
-    var colorButtons = Array.prototype.slice.call(colorGroup.querySelectorAll('[role="radio"]'));
-    var colorNote = colorGroup.querySelector('[data-mask-note]');
-    var masks = {
-      black: {
-        src: 'assets/img/hero-pdf.webp',
-        note: '黑色遮罩：一眼看得出哪里处理过。',
-        alt: '脱敏卫士软件界面：一份虚构的民事起诉状中，姓名和单位名被替换成“张某”“李某甲”“某某建筑工程有限公司”，出生日期、住址、身份证号和手机号被黑色遮盖'
-      },
-      white: {
-        src: 'assets/img/hero-pdf-white.webp',
-        note: '白色遮罩：盖住的地方像没写过。',
-        alt: '同一份虚构起诉状改用白色遮罩：出生日期、住址、证件号、联系方式所在的位置变成空白，替换文字“张某”等直接显示在纸面上'
-      },
-      custom: {
-        src: 'assets/img/hero-pdf-custom.webp',
-        note: '自选颜色：常用八色，也能输入色值或全屏取色。',
-        alt: '同一份虚构起诉状改用自选的深蓝色遮罩：遮盖块是深蓝色，上面的替换文字是白色'
-      }
-    };
-    var showMask = function (key, focus) {
-      var mask = masks[key];
-      if (!mask) return;
-      colorButtons.forEach(function (button) {
+  /* 遮罩颜色（黑 / 白 / 自选）的单选按钮组：首屏和「01 · 眼见为实」各有一张，样子相同、各选各的。
+     点选或用方向键切换，选中项和卡片里那句说明跟着变，再由 show 换图 */
+  var MASK_NOTES = {
+    black: '黑色遮罩：一眼看得出哪里处理过。',
+    white: '白色遮罩：盖住的地方像没写过。',
+    custom: '自选颜色：常用八色，也能输入色值或全屏取色。'
+  };
+  var maskPicker = function (group, show) {
+    var buttons = Array.prototype.slice.call(group.querySelectorAll('[role="radio"]'));
+    var note = group.querySelector('[data-mask-note]');
+    var select = function (key, focus) {
+      buttons.forEach(function (button) {
         var on = button.getAttribute('data-mask') === key;
         button.setAttribute('aria-checked', on ? 'true' : 'false');
         button.tabIndex = on ? 0 : -1;
         if (on && focus) button.focus();
       });
+      if (note) note.textContent = MASK_NOTES[key];
+      show(key);
+    };
+    buttons.forEach(function (button, index) {
+      button.addEventListener('click', function () { select(button.getAttribute('data-mask'), false); });
+      button.addEventListener('keydown', function (event) {
+        var delta = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1
+          : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
+        if (!delta) return;
+        event.preventDefault();
+        select(buttons[(index + delta + buttons.length) % buttons.length].getAttribute('data-mask'), true);
+      });
+    });
+  };
+
+  /* 首屏：遮罩颜色（黑 / 白 / 自选）。三张图都是软件实拍，点选后主图换成对应的一张 */
+  var heroImage = doc.querySelector('[data-hero-img]');
+  var heroColors = doc.querySelector('[data-mask-picker="hero"]');
+  if (heroImage && heroColors) {
+    var heroMasks = {
+      black: {
+        src: 'assets/img/hero-pdf.webp',
+        alt: '脱敏卫士软件界面：一份虚构的民事起诉状中，姓名和单位名被替换成“张某”“李某甲”“某某建筑工程有限公司”，出生日期、住址、身份证号和手机号被黑色遮盖'
+      },
+      white: {
+        src: 'assets/img/hero-pdf-white.webp',
+        alt: '同一份虚构起诉状改用白色遮罩：出生日期、住址、证件号、联系方式所在的位置变成空白，替换文字“张某”等直接显示在纸面上'
+      },
+      custom: {
+        src: 'assets/img/hero-pdf-custom.webp',
+        alt: '同一份虚构起诉状改用自选的深蓝色遮罩：遮盖块是深蓝色，上面的替换文字是白色'
+      }
+    };
+    maskPicker(heroColors, function (key) {
+      var mask = heroMasks[key];
+      if (!mask) return;
       // 新图解码完之前先把旧图压淡，避免闪一下旧画面
       heroImage.classList.add('is-swapping');
       var settle = function () { heroImage.classList.remove('is-swapping'); };
@@ -203,22 +224,53 @@
       if (heroImage.decode) heroImage.decode().then(settle, settle);
       else window.setTimeout(settle, 260);
       heroImage.alt = mask.alt;
-      if (colorNote) colorNote.textContent = mask.note;
-    };
-    colorButtons.forEach(function (button, index) {
-      button.addEventListener('click', function () { showMask(button.getAttribute('data-mask'), false); });
-      button.addEventListener('keydown', function (event) {
-        var delta = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1
-          : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
-        if (!delta) return;
-        event.preventDefault();
-        showMask(colorButtons[(index + delta + colorButtons.length) % colorButtons.length].getAttribute('data-mask'), true);
-      });
     });
     // 另外两张图等页面加载完再预加载，不拖慢首屏
     window.addEventListener('load', function () {
-      Object.keys(masks).forEach(function (key) { var image = new Image(); image.src = masks[key].src; });
+      Object.keys(heroMasks).forEach(function (key) { var image = new Image(); image.src = heroMasks[key].src; });
     });
+  }
+
+  /* 01 · 眼见为实：同一张「遮罩颜色」卡，换的是「脱敏后」一侧。
+     两页 × 三种颜色都是软件实际导出的结果：黑色写在图片自己的 src / alt 里，
+     另外两种颜色的地址和说明写在 data-white / data-custom 和对应的 -alt 上 */
+  var baColors = doc.querySelector('[data-mask-picker="ba"]');
+  var baWrap = doc.querySelector('[data-ba-tabs]');
+  var baAfters = Array.prototype.map.call(doc.querySelectorAll('.ba-after img'), function (image) {
+    return { image: image, black: { src: image.getAttribute('src'), alt: image.alt } };
+  });
+  if (baColors && baWrap && baAfters.length) {
+    var variantOf = function (after, key) {
+      return key === 'black' ? after.black
+        : { src: after.image.getAttribute('data-' + key), alt: after.image.getAttribute('data-' + key + '-alt') };
+    };
+    var selected = 'black';
+    maskPicker(baColors, function (key) {
+      selected = key;
+      baAfters.forEach(function (after) {
+        var variant = variantOf(after, key);
+        if (!variant.src || after.image.getAttribute('src') === variant.src) return;
+        // 新图取回来再换上去，「脱敏后」一侧不会闪回原来的样子
+        var preload = new Image();
+        preload.onload = preload.onerror = function () {
+          // 等图的时候又点了别的颜色：这一张已经过期，不换
+          if (selected !== key) return;
+          after.image.src = variant.src;
+          after.image.alt = variant.alt || after.image.alt;
+        };
+        preload.src = variant.src;
+      });
+    });
+    // 快到这个区块时（离视口 200 像素以内）先把另外四种颜色的图取回来，点选时就是现成的；不往下看就不下载
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, watcher) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        watcher.disconnect();
+        baAfters.forEach(function (after) {
+          ['white', 'custom'].forEach(function (key) { var image = new Image(); image.src = variantOf(after, key).src; });
+        });
+      }, { rootMargin: '200px' }).observe(baWrap);
+    }
   }
 
   /* 画框识别演示：在实拍画面上重演“画一个框 → 确认 → 全文处理完成”。

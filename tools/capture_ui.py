@@ -109,6 +109,15 @@ with open(SAMPLES / "fictional_entities.json", encoding="utf-8") as _handle:
 SECRETS = tuple(token for group in ("身份证号", "银行卡号", "统一社会信用代码", "电话") for token in _ENTITIES[group]) + (
     "zhoujianfeng@example.com", "zhangweihua@example.com",
     "wangjianguo@example.com", "zhaoxiaoting@example.com")
+# 对比页两页的导出件（首页「01 · 眼见为实」）：导出后必须消失的串、这一轮用「全文遮罩」处理过的词。
+# 黑、白、自选三种遮罩颜色各导出一份，共用这一套核对口径
+PAGE_EXPORTS = {
+    "after-text": (SECRETS + tuple(NAMES), tuple(NAMES) + tuple(term for term, _ in EXTRA + ADDRESS_TAIL)),
+    "after-seal": (SECRETS + tuple(NAMES) + tuple(ORGS),
+                   tuple(NAMES) + tuple(term for term, _ in EXTRA + ADDRESS_TAIL)),
+}
+# 「取色遮罩」色板里的「深蓝」：自选颜色的截图和导出件都用它（与 build_assets.py、页面上的色块一致）
+CUSTOM_COLOR = "#14285a"
 PREFER = ("仍然导出", "继续导出", "仍然保存", "确认导出", "继续", "确定", "保存", "OK", "是")
 MANIFEST = {"version": __version__, "shots": [], "dialogs": [], "modal_log": [], "notes": [], "facts": {}}
 PROTECTED = []
@@ -601,6 +610,72 @@ def leftover_report(target):
     return found
 
 
+def export_page(stem):
+    """按当前选中的遮罩颜色导出对比页用的一页；核对口径见 PAGE_EXPORTS。"""
+    must_vanish, terms = PAGE_EXPORTS[stem]
+    export_to(EXPORT / f"{stem}.pdf", must_vanish, terms=terms, rules=True)
+
+
+def page_masks(path):
+    """导出件逐页的文字和遮盖块（位置、填充色）。样例里没有矢量图形，导出件里的实心色块就是遮盖块。"""
+    with fitz.open(path) as document:
+        return [(page.get_text(), [(tuple(round(value, 2) for value in item["rect"]),
+                                    tuple(round(value, 2) for value in item["fill"]))
+                                   for item in page.get_drawings() if item.get("fill")])
+                for page in document]
+
+
+def pick_deep_blue():
+    """和真人操作一样：点「取色遮罩」展开色板，点「深蓝」，再点一下收起色板（不碰全屏取色）。"""
+    window.rb_color.click()
+    pump(0.6)
+    window._color_swatch_buttons[5].click()
+    pump(0.6)
+    window.rb_color.click()
+    pump(0.6)
+    if window.current_color.name() != CUSTOM_COLOR or window.color_palette_widget.isVisible():
+        raise AssertionError(f"custom colour not applied: {window.current_color.name()} "
+                             f"palette={window.color_palette_widget.isVisible()}")
+
+
+def check_against_black(target, black, colour):
+    """换颜色的导出件与黑色那份相比，只能有遮罩颜色不同：逐页的文字、遮盖块的位置和数量都要相同，
+    遮盖块全是指定的颜色。对不上就报错，这份导出件不能用。"""
+    pages, reference = page_masks(target), page_masks(black)
+    if len(pages) != len(reference):
+        raise AssertionError(f"{target.name}: {len(pages)} pages, {black.name} has {len(reference)}")
+    for index, ((text, blocks), (old_text, old_blocks)) in enumerate(zip(pages, reference), 1):
+        if text != old_text:
+            raise AssertionError(f"{target.name}: page {index} text differs from {black.name}")
+        if [rect for rect, _fill in blocks] != [rect for rect, _fill in old_blocks]:
+            raise AssertionError(f"{target.name}: page {index} mask positions differ from {black.name}")
+        if {fill for _rect, fill in blocks} != {colour}:
+            raise AssertionError(f"{target.name}: page {index} fill is not {colour}")
+    note(f"{target.name}: same text and mask positions as {black.name}, fill={colour}")
+
+
+def export_mask_colors(stem):
+    """同一批遮罩换成白遮、取色遮罩（深蓝）再各导出一份，文件名加 -white / -custom。
+
+    首页「01 · 眼见为实」切换遮罩颜色用的就是这几份；黑色那份（stem.pdf）由 export_page 导出，必须已经有。
+    每份都先经 export_to 核对，再由 check_against_black 确认与黑色那份只差颜色。
+    """
+    black = EXPORT / f"{stem}.pdf"
+    if not black.exists():
+        raise AssertionError(f"{black.name} is missing: export the black one first")
+    must_vanish, terms = PAGE_EXPORTS[stem]
+    deep_blue = tuple(round(int(CUSTOM_COLOR[index:index + 2], 16) / 255, 2) for index in (1, 3, 5))
+    for variant, colour, pick in (("white", (1.0, 1.0, 1.0), window.rb_white.click),
+                                  ("custom", deep_blue, pick_deep_blue)):
+        pick()
+        pump(0.6)
+        target = EXPORT / f"{stem}-{variant}.pdf"
+        export_to(target, must_vanish, terms=terms, rules=True)
+        check_against_black(target, black, colour)
+    window.rb_black.click()
+    pump(0.6)
+
+
 # === 步骤 ===
 
 def step_home():
@@ -682,7 +757,9 @@ def step_export_replace():
                   terms=tuple(term for term, _ in BOX_TARGETS + TRI_PAIRS))
 
 
-def step_scan_text():
+def apply_text_masks():
+    """文字版 PDF 的全套处理，首屏截图和对比页第 1 页用的都是这一批遮罩：
+    规则扫描，再把姓名、单位、地址尾部的全文出现处一并处理。"""
     open_pdf(PDF_SAMPLE)
     set_rules(TEXT_RULES)
     wait_scan("PDF text scan", window.btn_scan.click)
@@ -691,6 +768,10 @@ def step_scan_text():
     mask_names([(name, NAME_REPLACE.get(name, "张某")) for name in NAMES] + EXTRA + ADDRESS_TAIL)
     pump(2.0)
     note(f"hits after names: {hit_summary()} overlays={sorted(set(replacement_texts()))}")
+
+
+def step_scan_text():
+    apply_text_masks()
     # 首屏浮动卡片上写的“第 1 页共 N 处”取自这里（只数第 1 页）
     first_page = window.page_data[0]
     total_first = len(first_page.get("ocr") or []) + len(first_page.get("manual") or [])
@@ -763,8 +844,13 @@ def step_grid():
 
 
 def step_export():
-    export_to(EXPORT / "after-text.pdf", SECRETS + tuple(NAMES),
-              terms=tuple(NAMES) + tuple(term for term, _ in EXTRA + ADDRESS_TAIL), rules=True)
+    export_page("after-text")
+
+
+def step_export_colors():
+    """对比页第 1 页的另外两种遮罩颜色：同样的处理重来一遍（不截图），换成白遮、深蓝各导出一份。"""
+    apply_text_masks()
+    export_mask_colors("after-text")
 
 
 def step_settings():
@@ -797,7 +883,8 @@ def step_export_options():
     dialog_grab("07-export-options", PdfExportOptionsDialog(counts, window))
 
 
-def step_seal():
+def apply_seal_masks():
+    """合同签署页的全套处理（对比页第 2 页）：规则加印章、签名检测扫描，姓名、单位全文处理，手写签名画框补上。"""
     open_pdf(PDF_SAMPLE)
     set_rules(TEXT_RULES)
     window.active_rules = window.active_rules + ["__SEAL_DETECTION__", "__SIGNATURE_DETECTION__"]
@@ -829,6 +916,10 @@ def step_seal():
     note(f"hits after signature box: {hit_summary()} (page 2 manual {before} → {after})")
     if after != before + 1:
         raise AssertionError("signature box was not added")
+
+
+def step_seal():
+    apply_seal_masks()
     window.fit_page()
     pump(1.0)
     window.change_page(1)
@@ -841,8 +932,13 @@ def step_seal():
     render_grab("08b-pdf-seal-zoom")
     window.fit_page()
     pump(0.8)
-    export_to(EXPORT / "after-seal.pdf", SECRETS + tuple(NAMES) + tuple(ORGS),
-              terms=tuple(NAMES) + tuple(term for term, _ in EXTRA + ADDRESS_TAIL), rules=True)
+    export_page("after-seal")
+
+
+def step_seal_colors():
+    """对比页第 2 页的另外两种遮罩颜色：同 step_export_colors。"""
+    apply_seal_masks()
+    export_mask_colors("after-seal")
 
 
 def step_word():
@@ -974,15 +1070,45 @@ def step_mask_only():
 STEPS = [
     ("home", step_home), ("open_pdf", step_open_pdf), ("box", step_box), ("export_replace", step_export_replace),
     ("scan_text", step_scan_text), ("zoom", step_zoom), ("search", step_search), ("grid", step_grid),
-    ("export", step_export), ("settings", step_settings), ("export_options", step_export_options),
-    ("seal", step_seal), ("word", step_word), ("extract", step_extract), ("crop", step_crop),
-    ("mask_only", step_mask_only),
+    ("export", step_export), ("export_colors", step_export_colors), ("settings", step_settings),
+    ("export_options", step_export_options), ("seal", step_seal), ("seal_colors", step_seal_colors),
+    ("word", step_word), ("extract", step_extract), ("crop", step_crop), ("mask_only", step_mask_only),
 ]
+
+
+def carry_over(previous):
+    """只重拍一部分时，把这一轮的结果并进上一轮的清单，而不是用局部结果盖掉整份清单。
+
+    同名的记录以这一轮为准；没重拍的步骤沿用上一轮的记录——build_assets.py 裁图用的基准点（facts.marks）
+    就在其中，盖掉之后会找不到。notes / dialogs / modal_log 是过程日志，只留这一轮的。
+    """
+    shots = {}
+    for shot in previous.get("shots", []) + MANIFEST["shots"]:
+        shots[shot["name"]] = shot
+    MANIFEST["shots"] = list(shots.values())
+    facts, old = MANIFEST["facts"], previous.get("facts", {})
+    for key, value in old.items():
+        if key not in facts:
+            facts[key] = value
+        elif isinstance(value, dict) and isinstance(facts[key], dict):
+            # 两边都是按名字归组的（如 marks、vanished）：合在一起，这一轮拍过的盖掉旧的
+            facts[key] = {**value, **facts[key]}
+    MANIFEST["outcome"] = {**previous.get("outcome", {}), **MANIFEST["outcome"]}
 
 
 def main():
     global GUARD
     wanted = set(sys.argv[1:])
+    # 只重拍一部分：先读出上一轮的清单，结束时并回去（见 carry_over）
+    previous = {}
+    if wanted:
+        try:
+            previous = json.loads((CAPTURE / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = {}
+        if previous.get("version") != __version__:
+            note(f"previous manifest is from {previous.get('version')!r}, its records are not carried over")
+            previous = {}
     GUARD = QTimer()
     GUARD.timeout.connect(close_modals)
     GUARD.start(700)
@@ -1008,6 +1134,9 @@ def main():
         note(f"cleanup: {type(error).__name__}: {error}")
     pump(0.5)
     MANIFEST["outcome"] = outcome
+    if previous:
+        carry_over(previous)
+        MANIFEST["partial"] = sorted(wanted)
     (CAPTURE / "manifest.json").write_text(scrub(json.dumps(MANIFEST, ensure_ascii=False, indent=2)), encoding="utf-8", newline="\n")
     print(json.dumps(outcome, ensure_ascii=False, indent=1), flush=True)
     os._exit(0)

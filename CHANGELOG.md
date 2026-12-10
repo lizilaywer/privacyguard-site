@@ -16,10 +16,13 @@
 
 ## [未发布]
 
-不影响线上网站，只是仓库里的工具和记录。
+「01 · 眼见为实」的遮罩颜色切换会改动线上网站，推送后生效；其余几项只是仓库里的工具和记录。
 
 ### 新增
 
+- 首页「01 · 眼见为实」加「遮罩颜色」切换，和首屏是同一张卡（黑、白、自选），两张卡各选各的。
+  点选后对比图「脱敏后」一侧换成软件用那种遮罩颜色**实际导出**的结果，两个页签都适用；
+  左侧文案补了一句“遮罩不一定是黑的”。
 - 网站内容沿用软件的许可证：仓库加入 GNU GPL v3 全文（`LICENSE`），`README.md` 的「许可」一节写明授权范围。
 
 ### 修复
@@ -29,9 +32,14 @@
 - 发布流程去掉「只有改到某些路径才运行」的条件，推送到 `main` 一律先检查再发布（新建仓库的第一次推送没有触发过）。
 - 重建计划书时缺少补字用的小字体，会在一长串报错里失败。现在 `build.sh` 在配了 `PYTHON_FONTTOOLS` 时自动生成；
   没配就在补字那一步停下，并提示运行 `tools/docx/make_punct_fonts.py`。
+- 只重拍一部分截图步骤时，不再用这一轮的局部结果盖掉整份 `capture/manifest.json`：没重拍的步骤沿用上一轮的记录，
+  清单里用 `partial` 记下这次跑了哪些步骤。以前这样操作之后，`build_assets.py` 会找不到裁图用的基准点。
 
 ### 变更
 
+- 截图流水线多两个步骤 `export_colors`、`seal_colors`（`tools/capture_ui.py`）：把对比页两页的遮罩换成白色、
+  深蓝再各导出一份，并与黑色那份逐页比对，确认只有颜色不同；`build_assets.py` 据此多生成 4 张图。
+  软件界面没有变化时，补这几种颜色只需跑这两个步骤，不必整轮重拍。
 - 计划书插图（`tools/docx/make_slices.py`）：编号改成跟随首页从上到下的顺序（功能区在「为什么需要」之前）；
   新增一张「国内下载与版本记录」；下载区和下载页的裁切范围按上线后的版面重新取。
 - `AGENTS.md` 写明两件事：官网在单独的项目对话里维护，软件仓库的对话不处理网站修改；
@@ -51,6 +59,11 @@
 - `tools/docx/repair_pdf.py`、`tools/docx/make_slices.py`、`tools/docx/build.sh`、`tools/docx/make_punct_fonts.py`、
   `tools/docx/fonts/`（移出）、`.github/workflows/pages.yml`
 - `docs/HANDBOOK.md`、`docs/DEVLOG.md`
+- 遮罩颜色切换：`site/index.html`、`site/assets/css/site.css`、`site/assets/js/site.js`；
+  `site/download.html`、`site/privacy.html`（只是缓存键跟着变）；
+  `site/assets/img/after-p1-white.webp`、`after-p1-custom.webp`、`after-p2-white.webp`、`after-p2-custom.webp`（新增）；
+  `capture/export/after-text-white.pdf`、`after-text-custom.pdf`、`after-seal-white.pdf`、`after-seal-custom.pdf`（新增）；
+  `capture/manifest.json`、`capture/asset_provenance.json`；`tools/capture_ui.py`、`tools/build_assets.py`
 
 ---
 

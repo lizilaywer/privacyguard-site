@@ -32,6 +32,9 @@ AFTER_TEXT = EXPORT / "after-text.pdf"
 AFTER_SEAL = EXPORT / "after-seal.pdf"
 AFTER_REPLACE = EXPORT / "after-replace.pdf"
 AFTER_MASK = EXPORT / "after-maskonly.pdf"
+# 「脱敏后」的另外两种遮罩颜色：白遮、自选（深蓝）。由 capture_ui.py 的 export_colors / seal_colors 导出，
+# 与黑色那份只差颜色（导出时已逐页比对）。对比页点选「遮罩颜色」后按需加载
+AFTER_VARIANTS = ("white", "custom")
 EXTRACTED = EXPORT / "extract-result.pdf"
 # 只在拼接时用到的中间图（两页各取一行，再上下拼成一张），不进站点目录
 INTERMEDIATE = CAPTURE / "_intermediate"
@@ -200,6 +203,11 @@ if __name__ == "__main__":
     render_page(AFTER_TEXT, 0, "after-p1")
     render_page(SAMPLE, 1, "before-p2")
     render_page(AFTER_SEAL, 1, "after-p2")
+    for variant in AFTER_VARIANTS:
+        leak_check(EXPORT / f"after-text-{variant}.pdf", secrets + names)
+        leak_check(EXPORT / f"after-seal-{variant}.pdf", secrets + names)
+        render_page(EXPORT / f"after-text-{variant}.pdf", 0, f"after-p1-{variant}")
+        render_page(EXPORT / f"after-seal-{variant}.pdf", 1, f"after-p2-{variant}")
 
     # 三分对比：原文 / 只遮盖 / 遮盖并替换（第 2 页行尾的两处，见 capture_ui.py 的 TRI_PAIRS 说明）
     for term in ("张伟华", "李国强"):

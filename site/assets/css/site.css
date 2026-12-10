@@ -250,9 +250,11 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 .hero-bar-chunk { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 4px; background: linear-gradient(90deg, #007aff, #34c759); }
 .hero-bar-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; line-height: 1; color: #1d1d1f; font-variant-numeric: tabular-nums; }
 
-/* 遮罩颜色：黑 / 白 / 自选。悬浮在主图右上角，点选后主图换成对应颜色的实拍 */
-.float--colors { right: -34px; top: -28px; width: 238px; padding: 14px 16px 13px; border-radius: var(--r-l); }
-.no-js .float--colors { display: none; }
+/* 遮罩颜色：黑 / 白 / 自选。首屏的这张悬浮在主图右上角，点选后主图换成对应颜色的实拍；
+   「01 · 眼见为实」里同一张卡是 .ba-colors（见「脱敏前后对比」一节）。盒子的大小和内边距两张卡共用 */
+.float--colors, .ba-colors { width: 238px; padding: 14px 16px 13px; border-radius: var(--r-l); }
+.float--colors { right: -34px; top: -28px; }
+.no-js .float--colors, .no-js .ba-colors { display: none; }
 .colors-title { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
 .colors-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
 .colors-row button {
@@ -290,9 +292,17 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 /* 最后一条固定是“本站示例均为虚构内容”：红色留给它 */
 .ba-notes li:last-child i { background: var(--seal); }
 
-.ba-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 999px; background: var(--paper-3); }
+.ba-tabs { display: inline-flex; flex: none; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper-3); }
 .ba-tabs button { padding: 8px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--ink-3); transition: background-color .16s ease, color .16s ease, box-shadow .16s ease; }
 .ba-tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: var(--shadow-s); }
+
+/* 页签和「遮罩颜色」卡排在对比图上方：页签在左下（离图还是 16px），卡片靠右，和首屏一样贴着图的右边缘、
+   探出 34px——图在这一栏里居中、两侧留白随窗口变化，所以右边距用式子算，最窄到贴齐栏目的右边缘。
+   同一行放不下时卡片自己占一行、仍然靠右；窄屏（920 像素及以下）排到图的下方，图在前。
+   卡片不叠在图上：图的右上角是「脱敏后」标签，再往下就是标题和正文 */
+[data-ba-tabs] { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.ba-panels { flex: 0 0 100%; }
+.ba-colors { position: relative; flex: none; margin-left: auto; margin-right: max(0px, calc((100% - 520px) / 2 - 34px)); }
 
 .ba {
   --pos: 50%; position: relative; max-width: 520px; margin: 0 auto;
@@ -707,7 +717,9 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
   .hero-visual .float { position: static; }
   .float--status { align-self: flex-start; order: -1; }
   .float--report { width: 100%; bottom: auto; }
-  .float--colors { width: 100%; }
+  .float--colors, .ba-colors { width: 100%; }
+  /* 对比图这边：页签 → 图 → 「遮罩颜色」卡，和首屏一样图在前 */
+  .ba-colors { order: 1; margin-right: 0; }
   /* 窄屏：悬浮卡片不再叠压主图，进度条可以用满整行 */
   .hero-bar { padding-right: 14px; }
   .facts { grid-template-columns: repeat(2, 1fr); }
@@ -778,7 +790,7 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
   .stage { aspect-ratio: 100 / 106; }
   .stage-toggle { padding: 0 11px; font-size: 13px; }
   .hero-bar { gap: 8px; padding: 0 12px; font-size: 12.5px; }
-  .float--colors { padding: 13px 14px 12px; }
+  .float--colors, .ba-colors { padding: 13px 14px 12px; }
   .tri, .xflow { padding: 54px 14px 14px; }
   .tri > .fic, .xflow > .fic { top: 12px; left: 14px; }
   .xflow-use { right: 14px; top: 13px; padding: 2px 9px; font-size: 12px; }

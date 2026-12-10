@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://lizilaywer.github.io/privacyguard-site/">
   <meta property="og:url" content="https://lizilaywer.github.io/privacyguard-site/">
-  <link rel="stylesheet" href="assets/css/site.css?v=31">
+  <link rel="stylesheet" href="assets/css/site.css?v=32">
   <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -121,8 +121,9 @@
               </div>
             </div>
           </figure>
-          <!-- 遮罩颜色：黑、白、自选。三张图都是软件实拍，点选后换成对应的一张；脚本不可用时整块隐藏 -->
-          <div class="float float--colors" role="radiogroup" aria-label="遮罩颜色（点选切换截图）">
+          <!-- 遮罩颜色：黑、白、自选。三张图都是软件实拍，点选后换成对应的一张；脚本不可用时整块隐藏。
+               「01 · 眼见为实」里有一张相同的卡（data-mask-picker="ba"），各选各的 -->
+          <div class="float float--colors" data-mask-picker="hero" role="radiogroup" aria-label="遮罩颜色（点选切换截图）">
             <span class="colors-title">遮罩颜色</span>
             <div class="colors-row">
               <button type="button" role="radio" aria-checked="true" data-mask="black"><i class="sw sw--black" aria-hidden="true"></i>黑</button>
@@ -163,7 +164,7 @@
       <div class="ba-copy reveal">
         <p class="eyebrow">01 · 眼见为实</p>
         <h2>遮住的是身份，<br>留下的是事件。</h2>
-        <p>拖动中间的滑块看看。右边是脱敏卫士对一份<strong>虚构起诉状实际导出</strong>的结果：姓名和单位名被替换成“张某”“某某家居广场”，证件号、联系方式被遮盖；诉讼请求、金额和事实经过原样保留。</p>
+        <p>拖动中间的滑块看看。右边是脱敏卫士对一份<strong>虚构起诉状实际导出</strong>的结果：姓名和单位名被替换成“张某”“某某家居广场”，证件号、联系方式被遮盖；诉讼请求、金额和事实经过原样保留。遮罩不一定是黑的：点选黑、白、自选，看看「脱敏后」一侧的变化。</p>
         <ul class="ba-notes">
           <li><i aria-hidden="true"></i><span>原件不会被改动，结果另存为新文件。</span></li>
           <li><i aria-hidden="true"></i><span>被遮盖的内容已从文件中移除，复制、搜索都找不到。</span></li>
@@ -177,28 +178,42 @@
           <button type="button" role="tab" id="tab-p1" aria-selected="true" aria-controls="ba-p1">起诉状正文</button>
           <button type="button" role="tab" id="tab-p2" aria-selected="false" aria-controls="ba-p2" tabindex="-1">合同签署页（印章 · 手印）</button>
         </div>
-        <div class="ba-panel" role="tabpanel" id="ba-p1" aria-labelledby="tab-p1">
-          <div class="ba">
-            <img src="assets/img/before-p1.webp" width="1100" height="1557" loading="lazy" alt="脱敏前：虚构的民事起诉状，含姓名、住址、身份证号和手机号">
-            <div class="ba-after"><img src="assets/img/after-p1.webp" width="1100" height="1557" loading="lazy" alt="脱敏后：个人信息位置变成黑色遮盖块，其余文字保留"></div>
-            <span class="fic">虚构示例</span>
-            <span class="ba-tag ba-tag--before">脱敏前</span>
-            <span class="ba-tag ba-tag--after">脱敏后</span>
-            <div class="ba-handle" aria-hidden="true"></div>
-            <div class="ba-grip" aria-hidden="true"><svg class="icon"><use href="#i-grip"/></svg></div>
-            <input class="visually-hidden" type="range" min="0" max="100" value="50" aria-label="拖动对比脱敏前后的页面">
+        <!-- 遮罩颜色：与首屏同一张卡（data-mask-picker），换的是「脱敏后」一侧。
+             两页 × 三种颜色都是软件实际导出的结果，另外两种颜色的地址写在「脱敏后」图片的 data-white / data-custom 上；
+             脚本不可用时整块隐藏 -->
+        <div class="float ba-colors" data-mask-picker="ba" role="radiogroup" aria-label="遮罩颜色（点选切换“脱敏后”一侧的颜色）">
+          <span class="colors-title">遮罩颜色</span>
+          <div class="colors-row">
+            <button type="button" role="radio" aria-checked="true" data-mask="black"><i class="sw sw--black" aria-hidden="true"></i>黑</button>
+            <button type="button" role="radio" aria-checked="false" data-mask="white" tabindex="-1"><i class="sw sw--white" aria-hidden="true"></i>白</button>
+            <button type="button" role="radio" aria-checked="false" data-mask="custom" tabindex="-1"><i class="sw sw--custom" aria-hidden="true"></i>自选</button>
           </div>
+          <p class="colors-note" data-mask-note>黑色遮罩：一眼看得出哪里处理过。</p>
         </div>
-        <div class="ba-panel" role="tabpanel" id="ba-p2" aria-labelledby="tab-p2" hidden>
-          <div class="ba">
-            <img src="assets/img/before-p2.webp" width="1100" height="1557" loading="lazy" alt="脱敏前：虚构的合同签署页，含红色公章、手印、银行账号和联系方式">
-            <div class="ba-after"><img src="assets/img/after-p2.webp" width="1100" height="1557" loading="lazy" alt="脱敏后：公章、手印、手写签名和账户信息均被黑色遮盖块覆盖，其中签名是画框补上的"></div>
-            <span class="fic">虚构示例</span>
-            <span class="ba-tag ba-tag--before">脱敏前</span>
-            <span class="ba-tag ba-tag--after">脱敏后</span>
-            <div class="ba-handle" aria-hidden="true"></div>
-            <div class="ba-grip" aria-hidden="true"><svg class="icon"><use href="#i-grip"/></svg></div>
-            <input class="visually-hidden" type="range" min="0" max="100" value="50" aria-label="拖动对比脱敏前后的签署页">
+        <div class="ba-panels">
+          <div class="ba-panel" role="tabpanel" id="ba-p1" aria-labelledby="tab-p1">
+            <div class="ba">
+              <img src="assets/img/before-p1.webp" width="1100" height="1557" loading="lazy" alt="脱敏前：虚构的民事起诉状，含姓名、住址、身份证号和手机号">
+              <div class="ba-after"><img src="assets/img/after-p1.webp" width="1100" height="1557" loading="lazy" alt="脱敏后：个人信息位置变成黑色遮盖块，其余文字保留" data-white="assets/img/after-p1-white.webp" data-white-alt="脱敏后（白色遮罩）：个人信息所在的位置变成空白，姓名和单位名换成“张某”“某某家居广场”等替换文字，其余文字保留" data-custom="assets/img/after-p1-custom.webp" data-custom-alt="脱敏后（自选的深蓝色遮罩）：个人信息位置变成深蓝色遮盖块，上面的替换文字是白色，其余文字保留"></div>
+              <span class="fic">虚构示例</span>
+              <span class="ba-tag ba-tag--before">脱敏前</span>
+              <span class="ba-tag ba-tag--after">脱敏后</span>
+              <div class="ba-handle" aria-hidden="true"></div>
+              <div class="ba-grip" aria-hidden="true"><svg class="icon"><use href="#i-grip"/></svg></div>
+              <input class="visually-hidden" type="range" min="0" max="100" value="50" aria-label="拖动对比脱敏前后的页面">
+            </div>
+          </div>
+          <div class="ba-panel" role="tabpanel" id="ba-p2" aria-labelledby="tab-p2" hidden>
+            <div class="ba">
+              <img src="assets/img/before-p2.webp" width="1100" height="1557" loading="lazy" alt="脱敏前：虚构的合同签署页，含红色公章、手印、银行账号和联系方式">
+              <div class="ba-after"><img src="assets/img/after-p2.webp" width="1100" height="1557" loading="lazy" alt="脱敏后：公章、手印、手写签名和账户信息均被黑色遮盖块覆盖，其中签名是画框补上的" data-white="assets/img/after-p2-white.webp" data-white-alt="脱敏后（白色遮罩）：公章、手印、手写签名和账户信息所在的位置变成空白，单位名和联系人名换成替换文字，其中签名是画框补上的" data-custom="assets/img/after-p2-custom.webp" data-custom-alt="脱敏后（自选的深蓝色遮罩）：公章、手印、手写签名和账户信息均被深蓝色遮盖块覆盖，其中签名是画框补上的"></div>
+              <span class="fic">虚构示例</span>
+              <span class="ba-tag ba-tag--before">脱敏前</span>
+              <span class="ba-tag ba-tag--after">脱敏后</span>
+              <div class="ba-handle" aria-hidden="true"></div>
+              <div class="ba-grip" aria-hidden="true"><svg class="icon"><use href="#i-grip"/></svg></div>
+              <input class="visually-hidden" type="range" min="0" max="100" value="50" aria-label="拖动对比脱敏前后的签署页">
+            </div>
           </div>
         </div>
       </div>
@@ -703,6 +718,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=15" defer></script>
+<script src="assets/js/site.js?v=16" defer></script>
 </body>
 </html>
