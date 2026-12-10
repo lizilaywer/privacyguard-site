@@ -16,13 +16,17 @@
 
 ## [未发布]
 
-「01 · 眼见为实」的遮罩颜色切换、PDF 演示的角标文字这两项会改动线上网站，推送后生效；其余几项只是仓库里的工具和记录。
+「01 · 眼见为实」的遮罩颜色切换、PDF 演示的角标文字、手机上的「菜单」按钮这三项会改动线上网站，推送后生效；其余几项只是仓库里的工具和记录。
 
 ### 新增
 
 - 首页「01 · 眼见为实」加「遮罩颜色」切换，和首屏是同一张卡（黑、白、自选），两张卡各选各的。
   点选后对比图「脱敏后」一侧换成软件用那种遮罩颜色**实际导出**的结果，两个页签都适用；
   左侧文案补了一句“遮罩不一定是黑的”。
+- 手机和平板上的导航：窗口 920 像素及以下，顶栏放不下导航链接，以前直接隐藏，手机上只剩标题和下载按钮。
+  现在首页和下载页的顶栏多一个「菜单」按钮，点开后入口竖排在顶栏下方（首页六个，下载页五个）；
+  点任一入口收起并跳到那一节，点旁边、按 Esc 也会收起。桌面宽度下不显示这个按钮，样子不变；
+  禁用脚本时也不显示，和以前一样。
 - 网站内容沿用软件的许可证：仓库加入 GNU GPL v3 全文（`LICENSE`），`README.md` 的「许可」一节写明授权范围。
 
 ### 修复
@@ -70,6 +74,8 @@
   `capture/manifest.json`、`capture/asset_provenance.json`；`tools/capture_ui.py`、`tools/build_assets.py`
 - 角标文字：`site/index.html`、`tools/frag_features.html`、`site/assets/css/site.css`、`site/privacy.html`、`AGENTS.md`；
   `site/download.html`（只是缓存键跟着变）
+- 手机导航菜单：`site/index.html`、`site/download.html`、`site/assets/css/site.css`、`site/assets/js/site.js`；
+  `site/privacy.html`（只是缓存键跟着变）
 
 ---
 

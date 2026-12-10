@@ -13,6 +13,44 @@
   window.addEventListener('scroll', syncNav, { passive: true });
   syncNav();
 
+  /* 窄屏的「菜单」按钮：点开后导航链接竖排在顶栏下方（.nav.is-open）。
+     点了链接、点了顶栏以外的地方、按 Esc、焦点离开顶栏、窗口变宽到放得下链接时，都收起 */
+  var navToggle = nav && nav.querySelector('.nav-toggle');
+  var navLinks = nav && nav.querySelector('.nav-links');
+  if (navToggle && navLinks) {
+    var navToggleText = navToggle.querySelector('.nav-toggle-text');
+    var menuOpen = function () { return nav.classList.contains('is-open'); };
+    var setMenu = function (open) {
+      nav.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+      navToggleText.textContent = open ? '关闭' : '菜单';
+    };
+    navToggle.addEventListener('click', function (event) {
+      var open = !menuOpen();
+      setMenu(open);
+      /* 用键盘打开时焦点直接进到菜单的第一项：菜单在 DOM 里排在按钮前面，按 Tab 过不去 */
+      if (open && event.detail === 0) {
+        var first = navLinks.querySelector('a');
+        if (first) first.focus();
+      }
+    });
+    navLinks.addEventListener('click', function (event) { if (event.target.closest('a')) setMenu(false); });
+    doc.addEventListener('click', function (event) {
+      if (menuOpen() && !event.target.closest('.nav')) setMenu(false);
+    });
+    doc.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuOpen()) { setMenu(false); navToggle.focus(); }
+    });
+    nav.addEventListener('focusout', function (event) {
+      if (menuOpen() && !nav.contains(event.relatedTarget)) setMenu(false);
+    });
+    var wideScreen = window.matchMedia('(min-width: 921px)');
+    var onWidthChange = function () { if (wideScreen.matches) setMenu(false); };
+    if (wideScreen.addEventListener) wideScreen.addEventListener('change', onWidthChange);
+    else wideScreen.addListener(onWidthChange);
+  }
+
   /* 进入视口时淡入 */
   var revealItems = doc.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {

@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://lizilaywer.github.io/privacyguard-site/">
   <meta property="og:url" content="https://lizilaywer.github.io/privacyguard-site/">
-  <link rel="stylesheet" href="assets/css/site.css?v=33">
+  <link rel="stylesheet" href="assets/css/site.css?v=34">
   <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -58,6 +58,8 @@
   <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.5L6 21z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 
 <header class="nav">
@@ -66,7 +68,7 @@
       <img src="assets/img/logo.png" width="34" height="34" alt="">
       脱敏卫士 <small>PrivacyGuard</small>
     </a>
-    <nav class="nav-links" aria-label="页面导航">
+    <nav class="nav-links" id="site-menu" aria-label="页面导航">
       <a href="#demo">效果演示</a>
       <a href="#features">功能</a>
       <a href="#trust">为什么放心</a>
@@ -74,7 +76,10 @@
       <a href="https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md" rel="noopener">更新日志</a>
       <a class="nav-about" href="https://www.lawyerwangli.com/" target="_blank" rel="noopener">关于汪立律师<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="visually-hidden">（在新标签页打开）</span></a>
     </nav>
+    <!-- 920 像素及以下放不下上面的链接：这里放一个「菜单」按钮，点开后链接竖排在顶栏下方（见 site.js）。
+         桌面上不显示；脚本不可用时也不显示 -->
     <div class="nav-actions">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="打开菜单"><svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg><span class="nav-toggle-text">菜单</span></button>
       <a class="nav-gh" href="https://github.com/lizilaywer/PrivacyGuard" rel="noopener">
         <svg class="icon fill" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
       </a>
@@ -718,6 +723,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=16" defer></script>
+<script src="assets/js/site.js?v=17" defer></script>
 </body>
 </html>

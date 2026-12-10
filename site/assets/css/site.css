@@ -189,6 +189,10 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 .nav-gh { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .nav-gh:hover { color: var(--ink); }
 .nav .btn { height: 42px; padding: 0 18px; font-size: 15px; border-radius: 10px; }
+/* 窄屏的「菜单」按钮：平时不显示；920 像素及以下导航链接放不下时才出现（见下面 max-width: 920px 那一段）。
+   脚本不可用时也不显示，和没有它时一样 */
+.nav-toggle { display: none; }
+.no-js .nav-toggle { display: none; }
 
 /* ---------- 首屏 ---------- */
 
@@ -711,6 +715,28 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
   .section { padding: 80px 0; }
   .nav-links, .nav-gh span { display: none; }
   .nav-inner { gap: 16px; }
+  /* 窄屏的导航：顶栏放不下链接，改出一个「菜单」按钮；点开后（.nav.is-open）链接竖排在顶栏下方 */
+  .nav-toggle { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 10px;
+    background: #fff; border: 1px solid var(--line-2); box-shadow: var(--shadow-s); font-size: 14px; font-weight: 600;
+    color: var(--ink-2); white-space: nowrap; }
+  .nav-toggle .icon { width: 18px; height: 18px; }
+  .nav-toggle .i-close { display: none; }
+  .nav.is-open .nav-toggle { border-color: #c9d9ff; background: var(--brand-soft); color: var(--brand); }
+  .nav.is-open .nav-toggle .i-menu { display: none; }
+  .nav.is-open .nav-toggle .i-close { display: block; }
+  /* 展开的菜单贴在顶栏下面，整行宽，底色不透明（透一点的话，底下的大标题会隐约透出来）；链接一行一个，右边一个箭头 */
+  .nav.is-open .nav-links { display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: 100%;
+    margin: 0; padding: 4px 20px 10px; background: var(--paper);
+    border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -28px rgba(21, 24, 29, .35); }
+  .nav.is-open .nav-links a, .nav.is-open .nav-links a.nav-about { display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 2px; font-size: 16.5px; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .nav.is-open .nav-links a:last-child { border-bottom: 0; }
+  .nav.is-open .nav-links a:hover { color: var(--brand); }
+  .nav.is-open .nav-links a::after { content: "›"; position: static; width: auto; height: auto; background: none;
+    color: var(--ink-4); font-size: 22px; font-weight: 400; line-height: 1; }
+  /* 指向站外的那一条保留原来的外链图标，右边不再加箭头 */
+  .nav.is-open .nav-links a.nav-about::after { content: none; }
+  .nav.is-open .nav-links a.nav-about .icon { width: 15px; height: 15px; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; padding: 48px 0 88px; }
   .hero-lead { font-size: 18px; }
   /* 窄屏：浮动卡片不再叠压主图，改为排在主图上下 */
@@ -811,4 +837,10 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
   .table td:nth-child(2), .table td:nth-child(3) { display: inline-block; width: auto; }
   .table td:nth-child(3) { margin-left: 20px; }
   .table td:nth-child(4) { margin-top: 8px; }
+}
+
+/* 最窄的手机：顶栏放不下“菜单”两个字，按钮只留图标（读屏用的名称在按钮的 aria-label 上） */
+@media (max-width: 380px) {
+  .nav-toggle { width: 40px; padding: 0; justify-content: center; }
+  .nav-toggle-text { display: none; }
 }
