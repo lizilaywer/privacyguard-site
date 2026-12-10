@@ -258,7 +258,7 @@ python tools/docx/render_check.py docs/internal/PrivacyGuard官网设计计划�
 
 | 流程 | 什么时候运行 | 做什么 |
 |---|---|---|
-| 发布网站（`pages.yml`） | `main` 上有涉及 `site/`、`check_site.py` 或它自己的新推送；也可以手动运行 | 先跑 `check_site.py`，通过后把 `site/` 发布到 GitHub Pages |
+| 发布网站（`pages.yml`） | 每次推送到 `main`；也可以手动运行 | 先跑 `check_site.py`，通过后把 `site/` 发布到 GitHub Pages。没有改动网站内容的推送也会走一遍（几十秒） |
 | 同步版本信息（`sync-releases.yml`） | 每天北京时间 11:37；也可以手动运行 | 运行 `sync_releases.py`，`releases.json` 有变化就提交，并调用「发布网站」 |
 
 用自动流程自己的身份推送的提交不会再触发别的流程（GitHub 的防循环规则），所以同步流程在提交之后直接调用发布流程，

@@ -1,18 +1,15 @@
 # 发布网站：把 site/ 目录发布到 GitHub Pages，地址是 https://lizilaywer.github.io/privacyguard-site/
 #
-# 触发：main 分支上 site/、发布前检查脚本或本文件有改动时自动运行；
+# 触发：只要推送到 main 分支就运行（不设路径条件——那样最可预期：推送 = 检查 + 发布）；
 #       也可以在 Actions 页面手动运行，或由“同步版本信息”工作流调用。
 # 发布前先运行 tools/check_site.py，不通过就不发布。
+# 没有改动网站内容的推送也会走一遍，几十秒，公开仓库不消耗额度。
 
 name: 发布网站
 
 on:
   push:
     branches: [main]
-    paths:
-      - "site/**"
-      - "tools/check_site.py"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
   workflow_call:
 
