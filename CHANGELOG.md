@@ -31,6 +31,9 @@
 
 ### 修复
 
+- 发布流程（`pages.yml`）：上传网站文件之后，先等 GitHub 的文件列表里能查到它，再交给 Pages（每 5 秒查一次，最多等两分钟，
+  等不到就照常往下走）。以前发布那一步在文件刚传完时就去查，偶尔查不到，直接报「No artifacts named "github-pages"」，
+  只能手动重跑（2026-12-10 一天三次）。
 - 计划书的逐段核对（`tools/docx/repair_pdf.py`）：某一段开头的几个字在全文里别处也出现过时，会把它对到错误的页、
   报一串「对不上」。现在在所有候选位置里取与段首连续对得上最多字的那一个。
 - 发布流程去掉「只有改到某些路径才运行」的条件，推送到 `main` 一律先检查再发布（新建仓库的第一次推送没有触发过）。
@@ -74,6 +77,7 @@
   `capture/manifest.json`、`capture/asset_provenance.json`；`tools/capture_ui.py`、`tools/build_assets.py`
 - 角标文字：`site/index.html`、`tools/frag_features.html`、`site/assets/css/site.css`、`site/privacy.html`、`AGENTS.md`；
   `site/download.html`（只是缓存键跟着变）
+- 发布流程的等待步骤：`.github/workflows/pages.yml`、`docs/HANDBOOK.md`
 - 手机导航菜单：`site/index.html`、`site/download.html`、`site/assets/css/site.css`、`site/assets/js/site.js`；
   `site/privacy.html`（只是缓存键跟着变）
 

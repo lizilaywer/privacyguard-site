@@ -3,6 +3,7 @@
 # 触发：只要推送到 main 分支就运行（不设路径条件——那样最可预期：推送 = 检查 + 发布）；
 #       也可以在 Actions 页面手动运行，或由“同步版本信息”工作流调用。
 # 发布前先运行 tools/check_site.py，不通过就不发布。
+# 上传 site/ 之后先等 GitHub 的文件列表里能查到它，再发布（GitHub 偶发延迟，见「等上传的文件登记好」那一步）。
 # 没有改动网站内容的推送也会走一遍，几十秒，公开仓库不消耗额度。
 
 name: 发布网站
@@ -48,5 +49,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # GitHub 偶发：文件刚上传完，它的列表里还查不到，紧接着的发布步骤就报 “No artifacts named "github-pages" were found”
+      # （2026-12-10 一天遇到三次，手动运行也可能撞上）。这里先等它出现在列表里再发布，最多等两分钟。
+      # 一直等不到就照常往下走，由发布步骤给出结论；那时按 docs/HANDBOOK.md 第 6 节的办法处理。
+      - name: 等上传的文件登记好
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 24); do
+            if gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[].name' | grep -qx github-pages; then
+              echo "github-pages 已登记（第 $i 次查询）"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::等了两分钟，列表里仍没有 github-pages；照常交给发布步骤"
       - id: deployment
         uses: actions/deploy-pages@v5
