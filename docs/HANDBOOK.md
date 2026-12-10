@@ -231,6 +231,8 @@ python tools/docx/render_check.py docs/internal/PrivacyGuard官网设计计划�
 - `render_check.py` 的页码是**物理页**（含封面和目录），多页写成一个逗号分隔的参数。
 - LibreOffice 转 PDF 会丢个别行尾的悬挂标点，`build.sh` 最后由 `repair_pdf.py` 逐段核对并补回；
   交付前仍要逐段比对文字。
+- 目录树这类等宽的行别太长：中文说明控制在 20 个字左右，超了会在 PDF 里折行。正文里能不放长网址就不放，
+  它会把上一行的字距拉得很开。
 - 写进文档的数字和事实，落笔前逐项回查。
 
 ## 5. 发布流程

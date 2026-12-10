@@ -14,6 +14,28 @@
 
 ---
 
+## [未发布]
+
+不影响线上网站，只是仓库里的工具和记录。
+
+### 修复
+
+- 计划书的逐段核对（`tools/docx/repair_pdf.py`）：某一段开头的几个字在全文里别处也出现过时，会把它对到错误的页、
+  报一串「对不上」。现在在所有候选位置里取与段首连续对得上最多字的那一个。
+- 发布流程去掉「只有改到某些路径才运行」的条件，推送到 `main` 一律先检查再发布（新建仓库的第一次推送没有触发过）。
+
+### 变更
+
+- 计划书插图（`tools/docx/make_slices.py`）：编号改成跟随首页从上到下的顺序（功能区在「为什么需要」之前）；
+  新增一张「国内下载与版本记录」；下载区和下载页的裁切范围按上线后的版面重新取。
+
+### 涉及文件
+
+- `tools/docx/repair_pdf.py`、`tools/docx/make_slices.py`、`.github/workflows/pages.yml`
+- `docs/HANDBOOK.md`、`docs/DEVLOG.md`
+
+---
+
 ## [1.3.0] - 2026-12-10 上线版
 
 网站第一次发布到 <https://lizilaywer.github.io/privacyguard-site/>。

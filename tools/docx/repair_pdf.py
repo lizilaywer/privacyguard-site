@@ -97,12 +97,30 @@ def flat_text(lines):
 
 
 def locate(flat, text):
-    """段落开头在全文里的位置；开头几个字恰好丢了时，往后挪一位再找。"""
+    """段落开头在全文里的位置；开头几个字恰好丢了时，往后挪一位再找。
+
+    同样的 8 个字在全文里可能出现好几次（比如 releases.json 在目录树和正文里都有），
+    所以每个候选位置都比一下：从它起与段落开头连续对得上多少个字，取对得最多的那个。
+    """
+    best, best_run = -1, 0
     for offset in range(max(1, len(text) - 7)):
-        pos = flat.find(text[offset:offset + 8])
-        if pos >= 0:
-            return pos - offset
-    return -1
+        probe, found, start = text[offset:offset + 8], 0, 0
+        while found < 50:
+            pos = flat.find(probe, start)
+            if pos < 0:
+                break
+            start, found = pos + 1, found + 1
+            candidate = pos - offset
+            if candidate < 0:
+                continue
+            run = 0
+            while run < len(text) and candidate + run < len(flat) and flat[candidate + run] == text[run]:
+                run += 1
+            if run > best_run:
+                best, best_run = candidate, run
+        if best_run == len(text):
+            break
+    return best
 
 
 def missing(paragraphs, flat, where, lines):
