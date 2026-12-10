@@ -13,11 +13,13 @@
   <meta property="og:site_name" content="脱敏卫士 PrivacyGuard">
   <meta property="og:title" content="脱敏卫士 PrivacyGuard — 先脱敏，再上传。">
   <meta property="og:description" content="免费开源的本地 PDF / Word 文档脱敏工具，文档不出本机。">
-  <meta property="og:image" content="assets/img/og-cover.png">
+  <meta property="og:image" content="https://lizilaywer.github.io/privacyguard-site/assets/img/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/site.css?v=30">
+  <link rel="canonical" href="https://lizilaywer.github.io/privacyguard-site/">
+  <meta property="og:url" content="https://lizilaywer.github.io/privacyguard-site/">
+  <link rel="stylesheet" href="assets/css/site.css?v=31">
   <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -203,64 +205,11 @@
     </div>
   </section>
 
-  <!-- 为什么需要 -->
-  <section class="section" id="why">
-    <div class="wrap">
-      <div class="why-grid">
-        <div class="sheet-wrap reveal">
-          <div class="sheet" aria-label="虚构示例：一份普通起诉状的开头就包含多处个人信息">
-            <span class="sheet-badge">短短几行，6 处个人信息</span>
-            <span class="sheet-badge sheet-badge--fic">虚构示例</span>
-            <h3>民事起诉状</h3>
-            <p>原告：<mark data-kind="姓名">张伟华</mark>，男，<mark data-kind="出生日期">1985年3月12日出生</mark>，汉族，</p>
-            <p class="indent">住<mark data-kind="住址">安徽省合肥市云麓区清和路18号临湖苑3栋502室</mark>，</p>
-            <p class="indent">公民身份号码<mark data-kind="身份证号">340199198503121237</mark>，</p>
-            <p class="indent">联系电话：<mark data-kind="手机号">13800001234</mark>。</p>
-            <p>被告：合肥云麓营造建筑工程有限公司，</p>
-            <p class="indent">统一社会信用代码：<mark data-kind="信用代码">91340199MA8TKL2X9B</mark>。</p>
-          </div>
-          <p class="sheet-note">示例文书为虚构内容：人物、单位、地址与号码均由脚本生成，如有雷同纯属巧合。</p>
-          <div class="sheet-legend">
-            <button type="button" class="chip" data-mark="姓名">姓名</button>
-            <button type="button" class="chip" data-mark="出生日期">出生日期</button>
-            <button type="button" class="chip" data-mark="住址">住址</button>
-            <button type="button" class="chip" data-mark="身份证号">身份证号</button>
-            <button type="button" class="chip" data-mark="手机号">手机号</button>
-            <button type="button" class="chip" data-mark="信用代码">信用代码</button>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <p class="eyebrow">02 · 为什么需要</p>
-          <h2 class="h2">发出去之前，<br>你确定都遮住了吗？</h2>
-          <ol class="why-list">
-            <li class="why-item">
-              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg></span>
-              <div><h3>交给 AI 处理</h3><p>合同、起诉状粘贴进对话框之前，当事人姓名、证件号、银行账号也跟着上传了。</p></div>
-            </li>
-            <li class="why-item">
-              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span>
-              <div><h3>提交与流转</h3><p>网上立案、向对方当事人交换证据，卷宗里是大量他人的个人信息。</p></div>
-            </li>
-            <li class="why-item">
-              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
-              <div><h3>公开与分享</h3><p>公众号文章、培训课件、群聊里引用真实文书，逐页手动打码费时又容易漏。</p></div>
-            </li>
-            <li class="why-item">
-              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
-              <div><h3>企业对外文件</h3><p>投标文件、客户案例、宣传材料里的联系方式和商业信息。</p></div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 功能 -->
   <section class="section section--white" id="features">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">03 · 它能做什么</p>
+        <p class="eyebrow">02 · 它能做什么</p>
         <h2>不止是打码工具。</h2>
         <p>下面三个功能，是脱敏卫士和一般打码工具最不一样的地方。画面都来自软件对虚构文档的实际操作。</p>
       </div>
@@ -449,6 +398,60 @@
       </div>
     </div>
   </section>
+  <!-- /功能 -->
+
+  <!-- 为什么需要 -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="why-grid">
+        <div class="sheet-wrap reveal">
+          <div class="sheet" aria-label="虚构示例：一份普通起诉状的开头就包含多处个人信息">
+            <span class="sheet-badge">短短几行，6 处个人信息</span>
+            <span class="sheet-badge sheet-badge--fic">虚构示例</span>
+            <h3>民事起诉状</h3>
+            <p>原告：<mark data-kind="姓名">张伟华</mark>，男，<mark data-kind="出生日期">1985年3月12日出生</mark>，汉族，</p>
+            <p class="indent">住<mark data-kind="住址">安徽省合肥市云麓区清和路18号临湖苑3栋502室</mark>，</p>
+            <p class="indent">公民身份号码<mark data-kind="身份证号">340199198503121237</mark>，</p>
+            <p class="indent">联系电话：<mark data-kind="手机号">13800001234</mark>。</p>
+            <p>被告：合肥云麓营造建筑工程有限公司，</p>
+            <p class="indent">统一社会信用代码：<mark data-kind="信用代码">91340199MA8TKL2X9B</mark>。</p>
+          </div>
+          <p class="sheet-note">示例文书为虚构内容：人物、单位、地址与号码均由脚本生成，如有雷同纯属巧合。</p>
+          <div class="sheet-legend">
+            <button type="button" class="chip" data-mark="姓名">姓名</button>
+            <button type="button" class="chip" data-mark="出生日期">出生日期</button>
+            <button type="button" class="chip" data-mark="住址">住址</button>
+            <button type="button" class="chip" data-mark="身份证号">身份证号</button>
+            <button type="button" class="chip" data-mark="手机号">手机号</button>
+            <button type="button" class="chip" data-mark="信用代码">信用代码</button>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="eyebrow">03 · 为什么需要</p>
+          <h2 class="h2">发出去之前，<br>你确定都遮住了吗？</h2>
+          <ol class="why-list">
+            <li class="why-item">
+              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg></span>
+              <div><h3>交给 AI 处理</h3><p>合同、起诉状粘贴进对话框之前，当事人姓名、证件号、银行账号也跟着上传了。</p></div>
+            </li>
+            <li class="why-item">
+              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span>
+              <div><h3>提交与流转</h3><p>网上立案、向对方当事人交换证据，卷宗里是大量他人的个人信息。</p></div>
+            </li>
+            <li class="why-item">
+              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <div><h3>公开与分享</h3><p>公众号文章、培训课件、群聊里引用真实文书，逐页手动打码费时又容易漏。</p></div>
+            </li>
+            <li class="why-item">
+              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+              <div><h3>企业对外文件</h3><p>投标文件、客户案例、宣传材料里的联系方式和商业信息。</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 关于信任 -->
   <section class="dark section" id="trust">
@@ -528,6 +531,7 @@
           </div>
           <div class="dl-meta"><span data-rel="version">v40.3.7</span><span data-rel="size-win">约 375 MB</span><span>ZIP 压缩包</span></div>
           <a class="btn btn--primary btn--block" data-rel="href-win" href="https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.3.7-windows/PrivacyGuard-v40.3.7-Windows-Portable.zip" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Windows 便携版</a>
+          <p class="dl-alt">GitHub 下载慢？<a href="https://t3.znas.cn/xRCEjhldkdj" rel="noopener">国内网盘下载</a>（同一版本，<a href="download.html#cn-mirror">说明</a>）</p>
           <ol class="dl-steps">
             <li>下载后解压到任意文件夹</li>
             <li>双击 <strong>PrivacyGuard.exe</strong> 启动</li>
@@ -553,7 +557,7 @@
             <li>双击 <strong>PrivacyGuard.app</strong> 启动</li>
             <li>无需安装 Python 或其他依赖</li>
           </ol>
-          <div class="callout dl-note"><strong>首次打开</strong>如被系统拦截，请右键点击应用，选择「打开」。</div>
+          <div class="callout dl-note"><strong>首次打开</strong>会被系统拦下：点「完成」，再打开「系统设置」→「隐私与安全性」，向下滚动点「仍要打开」。<a href="download.html#first-run">详细步骤</a></div>
           <div class="sha">
             <div class="sha-label"><span>SHA-256</span><button type="button" data-copy="c3f371cba96ca2221fca4cd3c655ec6d0ba93e25ca1a9c5f9d8ce9a86cd0a8b1"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
             <code>c3f371cba96ca2221fca4cd3c655ec6d0ba93e25ca1a9c5f9d8ce9a86cd0a8b1</code>
@@ -563,8 +567,8 @@
 
       <div class="dl-more reveal">
         <div id="cn-mirror">
-          <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>国内备用下载 <span class="tag tag--soon">筹备中</span></h3>
-          <p>面向大陆网络的备用下载线路正在准备，后续会在这里补充。目前请使用上方的按钮下载。</p>
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>国内下载</h3>
+          <p>大陆网络访问 GitHub 较慢时，Windows 版可以走<a href="https://t3.znas.cn/xRCEjhldkdj" rel="noopener">国内网盘线路</a>；macOS 版的网盘线路整理中。详见<a href="download.html#cn-mirror">国内下载说明</a>。</p>
         </div>
         <div>
           <h3><svg class="icon" aria-hidden="true"><use href="#i-command"/></svg>Intel 芯片的 Mac</h3>
@@ -572,7 +576,7 @@
         </div>
         <div>
           <h3><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>下载慢或打不开</h3>
-          <p>安装包放在 GitHub 上，部分地区可能较慢。可稍后重试或使用支持断点续传的下载工具，详见<a href="download.html#slow">下载帮助</a>。</p>
+          <p>安装包放在 GitHub 上，部分地区可能较慢。Windows 版可以用<a href="download.html#cn-mirror">国内网盘线路</a>；也可以稍后重试，或使用支持断点续传的下载工具，详见<a href="download.html#slow">下载帮助</a>。</p>
         </div>
         <div>
           <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>历史版本</h3>
@@ -648,7 +652,7 @@
         <div class="qr"><img src="assets/img/wx-qrcode.png" width="76" height="76" loading="lazy" alt="开发者微信公众号二维码">公众号<br>池州有个汪律师</div>
       </div>
       <div class="dev-body reveal">
-        <blockquote class="draft">我是汪立，一名执业律师，也是脱敏卫士的开发者。这个工具最初只是为了处理我自己手里的文书：一个个手动打码太慢，把材料传到网上又不放心。于是我借助 AI 一点一点把它做了出来，现在仍在持续更新。希望它也能帮到你。</blockquote>
+        <blockquote>我是汪立，一名执业律师，也是脱敏卫士的开发者。这个工具最初只是为了处理我自己手里的文书：一个个手动打码太慢，把材料传到网上又不放心。于是我借助 AI 一点一点把它做了出来，现在仍在持续更新。希望它也能帮到你。</blockquote>
         <div class="dev-links">
           <a href="https://github.com/lizilaywer/PrivacyGuard" rel="noopener"><svg class="icon fill" aria-hidden="true"><use href="#i-github"/></svg>GitHub 仓库</a>
           <a href="https://github.com/lizilaywer/PrivacyGuard/blob/main/user-guides/用户使用手册.md" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>使用手册</a>

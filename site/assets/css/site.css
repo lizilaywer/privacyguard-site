@@ -160,13 +160,7 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
   background: var(--amber-soft); border: 1px solid #f3ddad; color: #6b3f06;
 }
 .callout strong { color: var(--amber); }
-
-.draft { position: relative; outline: 1.5px dashed var(--seal); outline-offset: 10px; border-radius: 4px; }
-.draft::after {
-  content: "文案草稿 · 待你确认"; position: absolute; right: -1px; top: -30px;
-  font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #fff;
-  background: var(--seal); padding: 3px 9px; border-radius: 6px 6px 6px 0;
-}
+.callout a { white-space: nowrap; }
 
 /* ---------- 导航 ---------- */
 
@@ -581,6 +575,8 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 .sha-label button:hover { color: var(--brand-ink); }
 .sha code { font-size: 13px; color: var(--ink-2); word-break: break-all; line-height: 1.5; }
 .dl-note { margin-top: 14px; }
+.dl-alt { margin: 12px 0 0; text-align: center; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.dl-alt a { font-weight: 600; }
 .dl-more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
 .dl-more > div { padding: 22px 24px; border-radius: var(--r-l); border: 1px solid var(--line); background: var(--paper); }
 .dl-more h3 { font-size: 16.5px; font-weight: 700; }

@@ -13,8 +13,13 @@
   <meta property="og:site_name" content="脱敏卫士 PrivacyGuard">
   <meta property="og:title" content="下载脱敏卫士 PrivacyGuard">
   <meta property="og:description" content="Windows 与 macOS 便携版，解压即用，附 SHA-256 校验值。">
-  <meta property="og:image" content="assets/img/og-cover.png">
-  <link rel="stylesheet" href="assets/css/site.css?v=30">
+  <meta property="og:image" content="https://lizilaywer.github.io/privacyguard-site/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lizilaywer.github.io/privacyguard-site/download.html">
+  <meta property="og:url" content="https://lizilaywer.github.io/privacyguard-site/download.html">
+  <link rel="stylesheet" href="assets/css/site.css?v=31">
   <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -68,6 +73,7 @@
           </div>
           <div class="dl-meta"><span data-rel="version">v40.3.7</span><span data-rel="size-win">约 375 MB</span><span>ZIP 压缩包</span></div>
           <a class="btn btn--primary btn--block" data-rel="href-win" href="https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.3.7-windows/PrivacyGuard-v40.3.7-Windows-Portable.zip" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Windows 便携版</a>
+          <p class="dl-alt">GitHub 下载慢？<a href="https://t3.znas.cn/xRCEjhldkdj" rel="noopener">国内网盘下载</a>（同一版本，<a href="#cn-mirror">说明</a>）</p>
           <ol class="dl-steps">
             <li>下载后解压到任意文件夹</li>
             <li>双击 <strong>PrivacyGuard.exe</strong> 启动</li>
@@ -92,6 +98,7 @@
             <li>双击 <strong>PrivacyGuard.app</strong> 启动</li>
             <li>无需安装 Python 或其他依赖</li>
           </ol>
+          <div class="callout dl-note"><strong>首次打开</strong>会被系统拦下：点「完成」，再打开「系统设置」→「隐私与安全性」，向下滚动点「仍要打开」。<a href="#first-run">详细步骤</a></div>
           <div class="sha">
             <div class="sha-label"><span>SHA-256</span><button type="button" data-copy="c3f371cba96ca2221fca4cd3c655ec6d0ba93e25ca1a9c5f9d8ce9a86cd0a8b1"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
             <code>c3f371cba96ca2221fca4cd3c655ec6d0ba93e25ca1a9c5f9d8ce9a86cd0a8b1</code>
@@ -101,23 +108,24 @@
 
       <div class="prose">
         <h2 id="first-run">首次打开遇到提示怎么办</h2>
-        <p>安装包没有做数字签名，也没有经过苹果公证，所以系统会给出常规的安全提醒。这只说明系统“不认识”这个程序；请只从本站或 GitHub Releases 下载，并用下面的校验值核对文件。</p>
+        <p>安装包没有做数字签名，也没有经过苹果公证，所以系统会给出常规的安全提醒。这只说明系统“不认识”这个程序；请只从本站、GitHub Releases 或本页列出的国内网盘下载，并用下面的校验值核对文件。</p>
         <h3>Windows：「Windows 已保护你的电脑」</h3>
         <ol>
           <li>双击 <strong>PrivacyGuard.exe</strong>，出现蓝色提示窗口。</li>
           <li>点「更多信息」。</li>
           <li>点「仍要运行」。</li>
         </ol>
-        <h3>macOS：「无法打开」或「无法验证开发者」</h3>
+        <h3>macOS：「无法打开」或「Apple 无法检查」</h3>
+        <p>安装包没有经过苹果公证，第一次打开会被拦下，提示类似「Apple 无法检查“PrivacyGuard”是否包含可能危害 Mac 安全或泄漏隐私的恶意软件」。这是系统对陌生程序的常规提醒，确认一次之后就能正常双击打开。</p>
         <ol>
-          <li>在「访达」中找到 <strong>PrivacyGuard.app</strong>。</li>
-          <li>右键点击（或按住 Control 点击），选择「打开」。</li>
-          <li>在弹出的对话框里再点一次「打开」。</li>
+          <li>双击 <strong>PrivacyGuard.app</strong>。看到提示后点<strong>「完成」</strong>，不要点「移到废纸篓」。</li>
+          <li>打开「系统设置」→「隐私与安全性」，向下滚动到「安全性」，点<strong>「仍要打开」</strong>，可能需要输入开机密码或使用 Touch ID 确认。</li>
+          <li>系统会再弹出一次警告，点<strong>「打开」</strong>。</li>
         </ol>
-        <p>如果仍被拦截，打开「系统设置」→「隐私与安全性」，在“安全性”下方点「仍要打开」。</p>
+        <p>「仍要打开」只在你刚尝试打开这个应用之后才会出现。如果没有看到，回到第 1 步再双击一次，然后马上回到这里查看。使用 macOS 14 的，也可以试试在应用上右键点击（或按住 Control 点击）→「打开」，再点一次「打开」；macOS 15 起需要用上面的办法。以上步骤依据 <a href="https://support.apple.com/zh-cn/102445" rel="noopener">Apple 官方说明《在 Mac 上安全地打开 App》</a>。</p>
 
         <h2 id="verify">如何校验文件</h2>
-        <p>下载后可以计算文件的 SHA-256，与上面的值比对。一致说明文件与发布者上传的完全相同。</p>
+        <p>下载后可以计算文件的 SHA-256，与上面的值比对。一致说明文件与发布者上传的完全相同。如果用的是国内网盘的 Windows 包，文件名和校验值都与 GitHub 版不同，对应的值见<a href="#cn-mirror">国内下载</a>。</p>
         <h3>Windows（PowerShell）</h3>
         <pre class="pre">Get-FileHash .\PrivacyGuard-v40.3.7-Windows-Portable.zip -Algorithm <b>SHA256</b></pre>
         <h3>macOS（终端）</h3>
@@ -125,13 +133,28 @@
 
         <h2 id="slow">下载慢或失败</h2>
         <ul>
-          <li>安装包托管在 GitHub，部分地区和时段可能较慢。可以换一个时间重试，或使用支持断点续传的下载工具。</li>
+          <li>安装包托管在 GitHub，部分地区和时段可能较慢。Windows 版可以改用<a href="#cn-mirror">国内网盘线路</a>；也可以换一个时间重试，或使用支持断点续传的下载工具。</li>
           <li>文件较大（约 325–375 MB，内含界面组件与离线识别模型）。请在网络稳定的环境下下载。</li>
           <li>解压时提示文件损坏，多半是下载不完整：重新下载，并用上面的方法核对校验值。</li>
         </ul>
 
-        <h2 id="cn-mirror">国内备用下载</h2>
-        <p><span class="tag tag--soon">筹备中</span> 面向大陆网络的备用下载线路正在准备，确定后会在这里给出地址和对应的 SHA-256。在此之前，请使用本页顶部的按钮下载。</p>
+        <h2 id="cn-mirror">国内下载</h2>
+        <p>安装包放在 GitHub 上，大陆网络有时较慢。下面这条线路放在国内网盘上，不需要登录，打开页面后点「下载」即可。</p>
+        <h3>Windows 版</h3>
+        <p><a class="btn btn--primary" href="https://t3.znas.cn/xRCEjhldkdj" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>国内网盘下载 Windows 便携版</a></p>
+        <ul>
+          <li>文件名 <code>Windows-PrivacyGuard-v40.3.7.zip</code>，大小 375,602,122 字节（约 375 MB）。</li>
+          <li>这个压缩包是发布者重新压缩的，所以文件名、大小和 SHA-256 都与 GitHub 上的那个不同。解压后的 5,222 个文件已逐个与 GitHub 版核对，内容完全一致。</li>
+          <li>压缩包里没有外层文件夹。请先新建一个文件夹，再把文件解压进去，然后双击 <strong>PrivacyGuard.exe</strong>。</li>
+          <li>在微信里打开如果无法下载，请点右上角「…」，选择「在浏览器中打开」。</li>
+        </ul>
+        <div class="sha">
+          <div class="sha-label"><span>SHA-256（国内网盘版）</span><button type="button" data-copy="de32186e0b641840aeaf49ea2892e36f59bbb0d890c7ca149639baf1de8bb2fc"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
+          <code>de32186e0b641840aeaf49ea2892e36f59bbb0d890c7ca149639baf1de8bb2fc</code>
+        </div>
+        <p>校验命令：<code>Get-FileHash .\Windows-PrivacyGuard-v40.3.7.zip -Algorithm SHA256</code></p>
+        <h3>macOS 版</h3>
+        <p><span class="tag tag--soon">整理中</span> macOS 版的国内线路正在整理，确定后会在这里给出地址和对应的 SHA-256。目前请使用本页顶部的按钮从 GitHub 下载。</p>
 
         <h2 id="versions">版本记录</h2>
         <table class="table">
