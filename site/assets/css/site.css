@@ -300,6 +300,8 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 .ba-tabs { display: inline-flex; flex: none; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper-3); }
 .ba-tabs button { padding: 8px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--ink-3); transition: background-color .16s ease, color .16s ease, box-shadow .16s ease; }
 .ba-tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: var(--shadow-s); }
+/* 第二个页签另备了一个短的写法，只在 354 像素及以下显示（见文件末尾的媒体查询）；读屏用的是按钮上的全称 */
+.tab-short { display: none; }
 
 /* 页签和「遮罩颜色」卡排在对比图上方：页签在左下（离图还是 16px），卡片靠右，和首屏一样贴着图的右边缘、
    探出 34px——图在这一栏里居中、两侧留白随窗口变化，所以右边距用式子算，最窄到贴齐栏目的右边缘。
@@ -839,8 +841,28 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
   .table td:nth-child(4) { margin-top: 8px; }
 }
 
-/* 最窄的手机：顶栏放不下“菜单”两个字，按钮只留图标（读屏用的名称在按钮的 aria-label 上） */
+/* 380 像素及以下：顶栏放不下“菜单”两个字，按钮只留图标（读屏用的名称在按钮的 aria-label 上）。
+   “01”的两个页签全称一共 323 像素宽，内边距各收掉 4 像素后是 307，360 像素宽的手机放得下，还余 13 像素（留给各家手机字体的差别），写法不变。
+   按钮的文字放不下时允许换成两行 */
 @media (max-width: 380px) {
   .nav-toggle { width: 40px; padding: 0; justify-content: center; }
   .nav-toggle-text { display: none; }
+  .ba-tabs button { padding: 8px 12px; }
+  /* 按钮里的文字放不下一行时换成两行，按钮随内容变高，不再把卡片和页面撑宽
+     （下载页的“国内网盘下载 Windows 便携版”至少要 308 像素，365 像素宽以下的屏幕放不下；
+     320 像素宽的卡片里“下载 Windows 便携版”只能分两行）。只在空格处折行，不把“便携版”这样的词拆开；
+     只占一行时高度仍是 52 像素 */
+  .btn { height: auto; padding: 15px 18px; line-height: 22px; white-space: normal; word-break: keep-all; text-align: center; }
+  .nav .btn { white-space: nowrap; }
+}
+/* 354 像素及以下（320 像素一类的旧手机） */
+@media (max-width: 354px) {
+  /* 收紧后也放不下页签的全称：第二个页签只写“合同签署页” */
+  .tab-full { display: none; }
+  .tab-short { display: inline; }
+  /* 顶栏要同时放下标题、「菜单」和下载按钮：间距收紧一点，标题不被挤压、不被按钮挡住 */
+  .brand { gap: 8px; font-size: 15px; }
+  .nav-inner { gap: 6px; }
+  .nav-actions { gap: 6px; }
+  .nav .btn { padding: 0 10px; }
 }

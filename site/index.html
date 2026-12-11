@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://lizilaywer.github.io/privacyguard-site/">
   <meta property="og:url" content="https://lizilaywer.github.io/privacyguard-site/">
-  <link rel="stylesheet" href="assets/css/site.css?v=34">
+  <link rel="stylesheet" href="assets/css/site.css?v=39">
   <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -179,9 +179,10 @@
       </div>
 
       <div class="reveal" data-ba-tabs>
+        <!-- 第二个页签的全称较长，窗口 354 像素及以下只显示“合同签署页”（见样式表末尾），全称留给读屏 -->
         <div class="ba-tabs" role="tablist" aria-label="选择要对比的页面">
           <button type="button" role="tab" id="tab-p1" aria-selected="true" aria-controls="ba-p1">起诉状正文</button>
-          <button type="button" role="tab" id="tab-p2" aria-selected="false" aria-controls="ba-p2" tabindex="-1">合同签署页（印章 · 手印）</button>
+          <button type="button" role="tab" id="tab-p2" aria-selected="false" aria-controls="ba-p2" tabindex="-1" aria-label="合同签署页（印章 · 手印）"><span class="tab-full">合同签署页（印章 · 手印）</span><span class="tab-short">合同签署页</span></button>
         </div>
         <!-- 遮罩颜色：与首屏同一张卡（data-mask-picker），换的是「脱敏后」一侧。
              两页 × 三种颜色都是软件实际导出的结果，另外两种颜色的地址写在「脱敏后」图片的 data-white / data-custom 上；
