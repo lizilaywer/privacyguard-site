@@ -16,11 +16,12 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-PAGES = ["index.html", "download.html", "privacy.html"]
-PUBLIC_PAGES = ["index.html", "download.html"]
+PAGES = ["index.html", "download.html", "privacy.html", "updates.html"]
+DOWNLOAD_PAGES = ["index.html", "download.html"]
+PUBLIC_PAGES = DOWNLOAD_PAGES + ["updates.html"]
 
 SITE_ORIGIN = "https://lizilaywer.github.io/privacyguard-site/"
-GITHUB_DOWNLOAD_PREFIX = "https://github.com/"
+GITHUB_DOWNLOAD_PREFIX = "https://github.com/lizilaywer/PrivacyGuard/releases/download/"
 NETDISK_LINK = re.compile(r"^https://t3\.znas\.cn/[A-Za-z0-9]+$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -125,7 +126,7 @@ def check_cache_keys(pages):
                 problems.append(f"{rel(page.path)}：应当恰好引用一次 assets/{kind}/site.{kind}?v=数字，实际是 {found}")
             versions.update(found)
         if len(versions) > 1:
-            problems.append(f"三个页面的 site.{kind} 缓存键不一致：{sorted(versions)}")
+            problems.append(f"各页面的 site.{kind} 缓存键不一致：{sorted(versions)}")
     return problems
 
 
@@ -258,18 +259,21 @@ def check_releases(pages):
     assets = latest.get("assets") or {}
     for platform, attr in (("macos_arm64", "mac"), ("windows_x64", "win")):
         asset = assets.get(platform)
-        if asset is None:
+        if not isinstance(asset, dict):
+            problems.append(f"releases.json：缺少 {platform} 便携包")
             continue
         sha = asset.get("sha256")
         valid = (
             isinstance(asset.get("file"), str) and isinstance(asset.get("size"), int) and asset["size"] > 0
-            and str(asset.get("url", "")).startswith(GITHUB_DOWNLOAD_PREFIX)
-            and (sha is None or SHA256.match(str(sha))) and DATE.match(str(asset.get("published_at", "")))
+            and re.fullmatch(r"v\d+\.\d+\.\d+(?:-windows|-macos)?", str(asset.get("release_tag", "")))
+            and re.fullmatch(r"[A-Za-z0-9._-]+\.zip", asset["file"])
+            and asset.get("url") == GITHUB_DOWNLOAD_PREFIX + asset["release_tag"] + "/" + asset["file"]
+            and SHA256.fullmatch(str(sha)) and DATE.match(str(asset.get("published_at", "")))
         )
         if not valid:
             problems.append(f"releases.json：latest.assets.{platform} 的内容不完整或下载地址不是 GitHub 地址")
             continue
-        for name in PUBLIC_PAGES:
+        for name in DOWNLOAD_PAGES:
             page = pages[name]
             static = {value for key, value, _, tag in page.refs if tag == "a" and value.startswith(GITHUB_DOWNLOAD_PREFIX)}
             if asset["url"] not in static:
@@ -282,9 +286,9 @@ def check_releases(pages):
 def check_domestic(pages):
     """国内网盘地址写死在两个页面里，这里保证两处一致；首页展示的校验值，下载页也必须有。"""
     problems = []
-    links = {name: {href for href, _, _, _ in pages[name].links if "znas" in href} for name in PUBLIC_PAGES}
-    shas = {name: set(re.findall(r"\b[0-9a-f]{64}\b", pages[name].path.read_text(encoding="utf-8"))) for name in PUBLIC_PAGES}
-    for name in PUBLIC_PAGES:
+    links = {name: {href for href, _, _, _ in pages[name].links if "znas" in href} for name in DOWNLOAD_PAGES}
+    shas = {name: set(re.findall(r"\b[0-9a-f]{64}\b", pages[name].path.read_text(encoding="utf-8"))) for name in DOWNLOAD_PAGES}
+    for name in DOWNLOAD_PAGES:
         for link in links[name]:
             if not NETDISK_LINK.match(link):
                 problems.append(f"{rel(pages[name].path)}：国内下载地址格式不对：{link}")

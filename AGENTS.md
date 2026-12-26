@@ -7,12 +7,13 @@
 
 ## 1. 这个项目是什么
 
-PrivacyGuard（脱敏卫士）的官网，一个纯静态的小网站，共三页：
+PrivacyGuard（脱敏卫士）的官网，一个纯静态的小网站，共四页。
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
 | 首页 | `site/index.html` | 介绍、效果演示、功能、下载 |
 | 下载页 | `site/download.html` | 两个平台的安装包、校验值、首次打开说明、国内下载 |
+| 更新记录 | `site/updates.html` | 软件更新、跨行对比、历史发布与开发记录 |
 | 隐私说明 | `site/privacy.html` | 网站自身的隐私说明（不进搜索引擎） |
 
 - 线上地址：<https://lizilaywer.github.io/privacyguard-site/>
@@ -98,7 +99,8 @@ git pull --ff-only      # 拿到别人（或别的 AI）刚推送的改动
 
 | 输出 | 来源 | 要改应该改哪里 |
 |---|---|---|
-| `site/assets/data/releases.json` | `tools/sync_releases.py`（每天自动同步 GitHub Releases） | 不手改；要变的是软件仓库的发布 |
+| `site/assets/data/releases.json` | `tools/sync_releases.py`（每半小时同步正式包和软件主分支的版本日志） | 不手改；要变的是软件仓库的发布 |
+| 两个下载区的 `data-rel`、下载页版本表与更新记录时间线 | `tools/sync_releases.py` 和 `tools/release_pages.py` | 先改生成器，按手册 4.4 重新生成并检测 |
 | 首页 `<!-- 功能 -->` 到 `<!-- /功能 -->` 之间的内容 | `tools/frag_features.html` + `python tools/splice.py` | 改 `tools/frag_features.html`，再运行 `python tools/splice.py` |
 | `site/assets/img/` 里的 `.webp`、`logo.png`、`wx-qrcode.png`、`apple-touch-icon.png`、`favicon.ico` | `tools/build_assets.py`（来自 `capture/` 和软件仓库） | 重跑截图流水线，见 `docs/HANDBOOK.md` |
 | `capture/manifest.json`、`asset_provenance.json`、`stage_geometry.json` | `tools/capture_ui.py` / `tools/build_assets.py` | 同上 |
@@ -110,7 +112,7 @@ git pull --ff-only      # 拿到别人（或别的 AI）刚推送的改动
 另外两条：
 
 - **改了 `site/assets/css/site.css` 之后运行 `python tools/bump_cache.py css`；改了 `site.js` 之后运行
-  `python tools/bump_cache.py js`。** 这会给三个页面的缓存键加一，否则访问者看到的还是旧文件。
+  `python tools/bump_cache.py js`。** 这会给四个页面的缓存键加一，否则访问者看到的还是旧文件。
 - 两个页面里重复的内容必须保持一致：国内网盘地址、两个安装包的下载链接和 SHA-256、
   macOS 首次打开的提示。`check_site.py` 会核对前两项，第三项靠自觉。
 

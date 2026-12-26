@@ -1,59 +1,209 @@
 {
-  "_comment": "由 tools/sync_releases.py 从 GitHub Releases 生成，不要手工编辑。",
+  "_comment": "由 tools/sync_releases.py 从 GitHub Releases 和 CHANGELOG.md 生成，不要手工编辑。",
   "source": "https://github.com/lizilaywer/PrivacyGuard/releases",
   "latest": {
-    "tag": "v40.3.7",
-    "name": "PrivacyGuard v40.3.7 | PDF 浏览与手势",
-    "published_at": "2026-12-03",
-    "prerelease": false,
-    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.3.7",
+    "tag": "v40.4.0",
+    "published_at": "2026-12-26",
+    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.0",
     "assets": {
-      "macos_arm64": {
-        "file": "PrivacyGuard-40.3.7-macOS-arm64-portable.zip",
-        "size": 324755018,
-        "sha256": "c3f371cba96ca2221fca4cd3c655ec6d0ba93e25ca1a9c5f9d8ce9a86cd0a8b1",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.3.7/PrivacyGuard-40.3.7-macOS-arm64-portable.zip",
-        "published_at": "2026-12-03",
-        "release_tag": "v40.3.7"
-      },
       "windows_x64": {
-        "file": "PrivacyGuard-v40.3.7-Windows-Portable.zip",
-        "size": 375463980,
-        "sha256": "000fef7ac7dccbac3e60dc346f52f37c2d9f976fc3f3ce99beb56ae12cda702d",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.3.7-windows/PrivacyGuard-v40.3.7-Windows-Portable.zip",
-        "published_at": "2026-12-09",
-        "release_tag": "v40.3.7-windows"
+        "file": "PrivacyGuard-v40.4.0-Windows-Portable.zip",
+        "size": 374979489,
+        "sha256": "c30f82a4c77c00b27a68da3751f9e34853c2364915de24e6e631f2acca56c17b",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.0/PrivacyGuard-v40.4.0-Windows-Portable.zip",
+        "published_at": "2026-12-26",
+        "release_tag": "v40.4.0"
+      },
+      "macos_arm64": {
+        "file": "PrivacyGuard-40.4.0-macOS-arm64-portable.zip",
+        "size": 316986846,
+        "sha256": "435d0e86f2bf21813d1c92e95a6f8fd1fa50895e2ddc2fe93a66459313f473f8",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.0/PrivacyGuard-40.4.0-macOS-arm64-portable.zip",
+        "published_at": "2026-12-26",
+        "release_tag": "v40.4.0"
       }
     }
   },
   "releases": [
     {
+      "tag": "v40.4.0",
+      "published_at": "2026-12-26",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ]
+    },
+    {
       "tag": "v40.3.7-windows",
-      "name": "PrivacyGuard v40.3.7 · Windows 便携版",
       "published_at": "2026-12-09",
-      "prerelease": false,
       "platforms": [
         "Windows"
       ]
     },
     {
       "tag": "v40.3.7",
-      "name": "PrivacyGuard v40.3.7 | PDF 浏览与手势",
       "published_at": "2026-12-03",
-      "prerelease": false,
       "platforms": [
         "macOS"
       ]
     },
     {
       "tag": "v37.7.4",
-      "name": "PrivacyGuard-v37.7.4-Windows&macOS",
       "published_at": "2026-04-30",
-      "prerelease": false,
       "platforms": [
         "Windows",
         "macOS"
       ]
+    }
+  ],
+  "updates": [
+    {
+      "tag": "v40.4.0",
+      "published_at": "2026-12-26",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "title": "换行的姓名，可以一起遮了",
+      "notes": [
+        "查找完整姓名，核对上下两处高亮。确认一次，两段都遮住，替换文字只写一次。",
+        "框选全文和设置里的关键词都按完整短语处理。把“2025年”换成“2026”，不会单独改掉其他“年”字。",
+        "改善扫描件紧邻文字和红印附近的定位。导出复查发现内容疑点时，可以返回检查或继续保存。",
+        "修复 Word 预览切换、同段软换行和表格替换问题。调整页面或恢复草稿后，遮罩和书签跟着原页走。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.0"
+    },
+    {
+      "tag": "v40.3.7-windows",
+      "published_at": "2026-12-09",
+      "platforms": [
+        "Windows"
+      ],
+      "title": "补齐 Windows 便携版",
+      "notes": [
+        "Windows 10 / 11 的 64 位电脑可解压运行。首次启动会补齐旧配置缺少的选项，保留已有设置。",
+        "这个版本的两个平台分开发行。回退到 Windows 版时，请认准带有 -windows 的标签。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.3.7-windows"
+    },
+    {
+      "tag": "v40.3.7",
+      "published_at": "2026-12-03",
+      "platforms": [
+        "macOS"
+      ],
+      "title": "翻页、缩放更顺手",
+      "notes": [
+        "使用触控板浏览长文档，惯性滚动不再触发翻页。框选内容时，导航手势暂时停用。",
+        "可在高级设置里单独调整捏合、滚轮缩放和页边翻页。这个发布页提供苹果芯片版。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.3.7"
+    },
+    {
+      "tag": "v40.3.6",
+      "published_at": "2026-12-02",
+      "title": "扫描结束后，按钮正常恢复",
+      "notes": [
+        "修复 PDF 扫描、全文遮罩及 Word 替换完成时弹出错误的问题，任务结束后可继续操作。"
+      ],
+      "kind": "log",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md",
+      "platforms": []
+    },
+    {
+      "tag": "v40.3.5",
+      "published_at": "2026-12-02",
+      "title": "该版本已撤回，请勿继续使用",
+      "notes": [
+        "部分扫描和替换任务结束时会报错。请改用当前正式版，并重新核对此前导出的文件。"
+      ],
+      "kind": "withdrawn",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md",
+      "platforms": []
+    },
+    {
+      "tag": "v40.3.4",
+      "published_at": "2026-11-22",
+      "title": "整段关键词只替换一次",
+      "notes": [
+        "框选全文和自定义关键词保留完整短语。导出发现可疑内容时，可以自行选择返回复核或继续保存。"
+      ],
+      "kind": "log",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md",
+      "platforms": []
+    },
+    {
+      "tag": "v40.3.3",
+      "published_at": "2026-11-22",
+      "title": "补查账票里的号码",
+      "notes": [
+        "在有文字层的 PDF 上，本页补查可以找出与明确标签同行的银行账号和发票号码。确认后才会添加遮罩。"
+      ],
+      "kind": "log",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md",
+      "platforms": []
+    },
+    {
+      "tag": "v40.3.2",
+      "published_at": "2026-11-22",
+      "title": "更好地保护原件和已有成果",
+      "notes": [
+        "原件被改写或移走时提示重新打开。提取页面也会先验证新文件，再替换目标文件。"
+      ],
+      "kind": "log",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md",
+      "platforms": []
+    },
+    {
+      "tag": "v40.3.1",
+      "published_at": "2026-11-22",
+      "title": "修复部分 PDF 无法导出的问题",
+      "notes": [
+        "PDF 内部编号存在空位时可以正常导出。若实际依赖的内容缺失，软件会提示重新获取原件。"
+      ],
+      "kind": "log",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md",
+      "platforms": []
+    },
+    {
+      "tag": "v40.3.0",
+      "published_at": "2026-11-19",
+      "title": "导出方式和复核位置由你决定",
+      "notes": [
+        "PDF 可按需保留版式、清理支持的隐藏信息或转成纯图片。可按位置确认或排除候选，并保存本机草稿。",
+        "Word 扫描、替换和批量处理共用同一套文字定位，覆盖更多表格、脚注和文本框。"
+      ],
+      "kind": "log",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md",
+      "platforms": []
+    },
+    {
+      "tag": "v40.2.8",
+      "published_at": "2026-11-18",
+      "title": "导出前多一次检查",
+      "notes": [
+        "PDF 和 Word 先写入临时文件，重新打开验证后再保存到目标位置。禁止覆盖输入原件。"
+      ],
+      "kind": "log",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md",
+      "platforms": []
+    },
+    {
+      "tag": "v37.7.4",
+      "published_at": "2026-04-30",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "title": "早期桌面版存档",
+      "notes": [
+        "保留早期 macOS 安装镜像。该页的 Windows 压缩包文件名标注 v37.7.3，版本与发布标签不同，请留意。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v37.7.4"
     }
   ]
 }

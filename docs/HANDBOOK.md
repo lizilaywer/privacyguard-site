@@ -13,14 +13,12 @@
 
 ## 1. 一览
 
-- 网站：纯静态三页（首页 `index.html`、下载页 `download.html`、隐私说明 `privacy.html`），没有构建工具，没有第三方依赖。
+- 网站：纯静态四页（首页 `index.html`、下载页 `download.html`、更新记录 `updates.html`、隐私说明 `privacy.html`），没有构建工具，没有第三方依赖。
 - 线上地址：<https://lizilaywer.github.io/privacyguard-site/>
 - 仓库：<https://github.com/lizilaywer/privacyguard-site>（公开）。软件本体在 `lizilaywer/PrivacyGuard`，这里不放也不改软件代码。
 - 只有 `site/` 目录会发布。其他目录都是给协作者用的。
 
-访客看到的版本号、文件大小、下载按钮地址来自 `site/assets/data/releases.json`（每天自动从软件仓库的
-GitHub Releases 同步）；万一读不到，就显示页面里写好的静态内容。**SHA-256 不在这套自动更新里，
-是直接写在页面上的**，发新版时要手改（见 4.4）。
+发布时同步 GitHub Releases 和公开的更新日志。官网静态页面已经包含版本、时间线、下载地址、日期和 SHA-256，浏览时无需请求 GitHub API。详见 4.4。
 
 ## 2. 目录与文件
 
@@ -33,10 +31,11 @@ privacyguard-site/
 ├─ .gitignore / .gitattributes
 ├─ .github/workflows/
 │   ├─ pages.yml              推送后检查并发布网站
-│   └─ sync-releases.yml      每天同步版本信息
+│   └─ sync-releases.yml      每半小时检查软件更新
 ├─ site/                      网站（唯一对外发布的目录）
 │   ├─ index.html
 │   ├─ download.html
+│   ├─ updates.html
 │   ├─ privacy.html
 │   └─ assets/
 │       ├─ css/site.css
@@ -59,10 +58,11 @@ privacyguard-site/
 |---|---|
 | `index.html` | 首页。各区块之间有 `<!-- 区块名 -->` 这样的注释分隔，请保留 |
 | `download.html` | 下载页 |
+| `updates.html` | 软件更新、跨行对比与发布记录 |
 | `privacy.html` | 隐私说明，带 `noindex`，不进搜索引擎 |
 | `assets/css/site.css` | 全站样式。设计变量（颜色、圆角、阴影、字体）都在文件开头的 `:root` 里 |
 | `assets/js/site.js` | 对比滑块、遮罩颜色切换、画框动效、复制校验值、版本信息填充等 |
-| `assets/img/` | **全部由 `tools/build_assets.py` 生成**，不要手改、不要手工往里放图 |
+| `assets/img/` | 原始演示图由 `tools/build_assets.py` 生成。更新记录的独立 PNG 来源见 4.4 |
 | `assets/data/releases.json` | **由 `tools/sync_releases.py` 生成** |
 
 首页里从 `<!-- 功能 -->` 到 `<!-- /功能 -->` 之间（整个「它能做什么」区块）也是生成的，
@@ -74,7 +74,7 @@ privacyguard-site/
 |---|---|---|
 | `check_site.py` | 发布前检查（不通过就不要推送） | 任意 Python 3.9+ |
 | `test_check_site.py` | 上面这个检查的回归测试 | 同上 |
-| `sync_releases.py` | 从 GitHub Releases 生成 `releases.json` | 同上，需能访问 `api.github.com` |
+| `sync_releases.py`、`release_pages.py`、`test_sync_releases.py` | 网站版本与下载数据同步、静态生成和离线测试 | Python 3.10+，在线同步需要访问 `api.github.com` |
 | `bump_cache.py` | 升样式、脚本的缓存键：`python tools/bump_cache.py css` 或 `js` | 同上 |
 | `splice.py` | 把 `frag_features.html` 拼进首页功能区 | 同上 |
 | `frag_features.html` | 首页功能区的**源文件**。改功能区改这里 | — |
@@ -119,7 +119,7 @@ cd site && python -m http.server 8765 --bind 127.0.0.1
 python tools/check_site.py
 ```
 
-检查这些内容：标签配对与重复 id、三个页面缓存键一致、本地引用和锚点都存在、样式和脚本引用的文件存在、
+检查这些内容：标签配对与重复 id、四个页面缓存键一致、本地引用和锚点都存在、样式和脚本引用的文件存在、
 没有本机地址和用户目录路径、没有占位内容（「筹备中」「待确认」）、没有密钥和真实案卷的文件名、
 站点里只有允许发布的文件、公开页面的 canonical / og:url / og:image 正确、隐私页带 noindex、
 外部链接都是 https、版本信息的下载地址是 GitHub 且与两个页面里的静态内容和 SHA-256 一致、
@@ -149,33 +149,35 @@ python tools/check_site.py
 ### 4.3 改样式、改脚本
 
 1. 改 `site/assets/css/site.css` 或 `site/assets/js/site.js`。
-2. 运行 `python tools/bump_cache.py css`（或 `js`），给三个页面的缓存键加一。
+2. 运行 `python tools/bump_cache.py css`（或 `js`），给四个页面的缓存键加一。
 3. 在浏览器里按桌面宽度和手机宽度各看一遍。历史上 921–1180 像素（窄笔记本）最容易出重叠。
 
 ### 4.4 软件发了新版
 
-软件仓库发布新版后，网站不会完全自动跟上，需要有人改一次页面：
+网站从软件仓库的公开 Releases 和主分支的 `CHANGELOG.md` 读取数据。每小时第 17、47 分钟排队检查一次，平台繁忙时会延后。正式发布后可在 Actions 手动运行「同步版本信息」，或立即执行以下命令。
 
-1. `python tools/sync_releases.py`（或等每天上午的自动同步）。它更新 `releases.json`。
-2. 改两个页面里写死的内容（**首页的下载区、下载页都要改**）：
-   - 下载按钮的 `href`（`data-rel="href-win"`、`data-rel="href-mac"`）；
-   - 页面上显示的版本号、文件大小（`data-rel="version"`、`size-win`、`size-mac`）；
-   - **`.sha` 里的 SHA-256**（`<code>` 和按钮的 `data-copy` 两处）——这个不会自动更新；
-   - 下载页「如何校验文件」里的命令、「版本记录」表加一行、页头说明里的日期。
-3. `python tools/check_site.py`。它会核对页面上的下载链接和 SHA-256 与 `releases.json` 一致。
-4. 软件界面有大改时重拍截图（见 4.7）。
-5. 写 CHANGELOG，提交，推送。
+```bash
+gh workflow run sync-releases.yml -R lizilaywer/privacyguard-site --ref main
+```
 
-如果只跑了同步、没改页面：每天的自动同步会发现检查不通过，于是不提交、不发布，网站保持上一个
-一致的版本（链接和校验值对得上）。这时按上面的步骤把页面改好即可。
+- 日志标题按 `## [v40.4.1] - 2027-01-02 · 简短标题` 编写，方括号后也可跟发布页链接。摘要取正文前四条短列表，丢弃链接样式，按纯文本展示。只有源码记录时不会更改下载区。
+- 正式发布标签使用 `vX.Y.Z`，单独补包可加 `-windows` 或 `-macos`。两端分别选择最高稳定版本，跳过草稿、预发布和已撤回的 v40.3.5。附件名分别为 `PrivacyGuard-vX.Y.Z-Windows-Portable.zip` 和 `PrivacyGuard-X.Y.Z-macOS-arm64-portable.zip`。请同时提供同名的 `.zip.sha256` 文件。
+- 同步脚本要求 GitHub 返回同仓库、同一标签的精确下载地址、正的大小和有效的 SHA-256。包不完整、同标签摘要变化或任一平台退版时，请先查明原因，再单独安排人工回退。国内网盘单独核验。
+- 需要补写通俗介绍时，编辑 `tools/release_pages.py` 的 `NOTES`。功能示意图登记到 `PICTURES`。新增 `wrap-*.png` 是独立发布素材，分别来自 v40.4.0 的虚构扫描件、实际导出成品渲染和软件仓库的 `assets/showcase/wrapped-review-v40.4.png`，不经旧版 WebP 流水线。
+- 不改生成后的 `data-rel` 字段、`<!-- versions -->` 和 `<!-- timeline -->` 区域。自动任务只提交三个页面和 JSON，然后将刚提交的 SHA 传给发布流程。每次自动同步的历史保存在 Git 和更新记录页，不为每次无版式变动的同步单独增加网站版本号。
 
-安装包的文件名里要能看出平台（`macOS`、`Windows`），macOS 的还要有 `arm64`，同步脚本靠这个认平台。
+本机复核用 Python 3.10 及以上版本。首行联网更新，第二行可离线验证静态输出，去掉 `--check` 即可由本地 JSON 重建各页面。
+
+```bash
+python tools/sync_releases.py
+python tools/sync_releases.py --offline --check
+python -m unittest discover -s tools -p "test_*.py"
+python tools/check_site.py
+```
 
 ### 4.5 改国内网盘地址
 
-国内线路不放在 `releases.json` 里，直接写在两个页面上：首页两处（Windows 卡片主按钮下方的「国内网盘下载」、
-「国内下载」小卡片），下载页两处（Windows 卡片、「国内下载」一节），外加「国内下载」一节里网盘版的文件名、
-大小、SHA-256 和说明。**首页和下载页的地址必须一致**，`check_site.py` 会核对。
+网盘和正式下载独立维护。首页的国内下载卡片与下载页的网盘存档地址必须一致。具体版本、大小、文件名和 SHA-256 见下载页的网盘一节。
 
 挂一个新地址之前先核对网盘上的文件：把它下载下来，算 SHA-256，再和 GitHub 上同版本的正式包逐个文件比对
 （网盘上的包多半是重新压缩过的，压缩包整体的校验值会和 GitHub 版不同，这正常，但解压出来的文件应当完全一样）。
@@ -184,7 +186,7 @@ python tools/check_site.py
 ### 4.6 新增一个页面
 
 1. 在 `site/` 里新建 `.html`，页头照 `download.html` 的写法：标题、description、`canonical`、`og:url`、`og:image`，
-   并引用 `assets/css/site.css?v=…` 和 `assets/js/site.js?v=…`（缓存键要和另外三页一样）。
+   并引用 `assets/css/site.css?v=…` 和 `assets/js/site.js?v=…`（缓存键要和另外四页一样）。
 2. 在 `tools/check_site.py` 顶部的 `PAGES` 里加上文件名；要进搜索引擎的，也加进 `PUBLIC_PAGES`。
 3. 跑 `python tools/check_site.py`。
 
@@ -269,7 +271,7 @@ python tools/docx/render_check.py docs/internal/PrivacyGuard官网设计计划�
 | 流程 | 什么时候运行 | 做什么 |
 |---|---|---|
 | 发布网站（`pages.yml`） | 每次推送到 `main`；也可以手动运行 | 先跑 `check_site.py`，通过后把 `site/` 上传并发布到 GitHub Pages（上传之后先等 GitHub 能查到这份文件，再发布）。没有改动网站内容的推送也会走一遍（几十秒） |
-| 同步版本信息（`sync-releases.yml`） | 每天北京时间 11:37；也可以手动运行 | 运行 `sync_releases.py`，`releases.json` 有变化就提交，并调用「发布网站」 |
+| 同步版本信息（`sync-releases.yml`） | 每半小时排队，也可手动运行 | 运行 `sync_releases.py`，生成内容有变化就一起提交，调用「发布网站」检出新提交 |
 
 用自动流程自己的身份推送的提交不会再触发别的流程（GitHub 的防循环规则），所以同步流程在提交之后直接调用发布流程，
 而不是等推送事件。两个流程的文件都在 `.github/workflows/`，改之前先看一遍文件开头的说明。

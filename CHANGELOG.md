@@ -14,6 +14,31 @@
 
 ---
 
+## [1.4.0] - 2026-12-26
+
+### 新增
+
+- 四页导航可进入「更新记录」。可切换查看虚构扫描件的跨行姓名原文和导出结果，按正式发布、开发记录筛选，或直接分享某条记录。
+- 补录从 2026 年 4 月至软件 v40.4.0 的 12 条记录。历史下载按平台标明发布页，已撤回版本单独警示。
+
+### 变更
+
+- 首页和下载页提供 v40.4.0 的 Windows x64 与 macOS Apple Silicon 便携包。国内网盘单列 Windows v40.3.7 旧版，标明独立校验值。
+- 网站定时读取正式发布和源码更新日志，统一生成版本、链接、大小、校验命令、复制按钮、版本表及图文时间线。可在发布时立即触发同步。
+
+### 修复
+
+- 下载页无需运行脚本即可展示完整结果。避免页面打开时只更换下载地址而继续展示旧摘要。
+- 自动同步提交新内容时，检查和部署都使用新提交，防止部署回旧页面。
+
+### 涉及文件
+
+`site/{index,download,privacy,updates}.html`、`site/assets/{css/site.css,js/site.js,data/releases.json,img/wrap-*.png}`、
+`tools/{bump_cache,check_site,test_check_site,sync_releases,release_pages,test_sync_releases}.py`、
+`.github/workflows/{pages,sync-releases}.yml`、`AGENTS.md`、`README.md`、`CHANGELOG.md`、`docs/{DEVLOG,HANDBOOK}.md`。
+
+---
+
 ## [1.3.1] - 2026-12-11
 
 这一版改动线上网站的有四样：「01 · 眼见为实」的遮罩颜色切换、PDF 演示的角标文字、手机上的「菜单」按钮，

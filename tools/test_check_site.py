@@ -55,8 +55,8 @@ RELEASES = {
         "prerelease": False,
         "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v9.9.9",
         "assets": {
-            "macos_arm64": {"file": "a.zip", "size": 1, "sha256": MAC_SHA, "url": MAC_URL, "published_at": "2026-01-02", "release_tag": "v9.9.9"},
-            "windows_x64": {"file": "b.zip", "size": 2, "sha256": WIN_SHA, "url": WIN_URL, "published_at": "2026-01-03", "release_tag": "v9.9.9-windows"},
+            "macos_arm64": {"file": MAC_URL.split("/")[-1], "size": 1, "sha256": MAC_SHA, "url": MAC_URL, "published_at": "2026-01-02", "release_tag": "v9.9.9"},
+            "windows_x64": {"file": WIN_URL.split("/")[-1], "size": 2, "sha256": WIN_SHA, "url": WIN_URL, "published_at": "2026-01-03", "release_tag": "v9.9.9-windows"},
         },
     },
     "releases": [{"tag": "v9.9.9", "name": "PrivacyGuard v9.9.9", "published_at": "2026-01-02", "prerelease": False, "platforms": ["macOS"]}],
@@ -71,6 +71,7 @@ class CheckSiteTest(unittest.TestCase):
             (self.site / folder).mkdir(parents=True)
         self.write("index.html", page("index.html", body=BODY + '<a href="download.html#cn-mirror">说明</a>'))
         self.write("download.html", page("download.html", body=BODY + '<h2 id="cn-mirror">国内下载</h2>'))
+        self.write("updates.html", page("updates.html"))
         self.write("privacy.html", page("privacy.html", robots='<meta name="robots" content="noindex">', body="<p>隐私说明</p>"))
         self.write("assets/css/site.css", 'a { background: url("../img/og-cover.png"); }\n')
         self.write("assets/js/site.js", "fetch('assets/data/releases.json')\n")
@@ -142,6 +143,13 @@ class CheckSiteTest(unittest.TestCase):
         data["latest"]["assets"]["macos_arm64"]["url"] = "https://example.com/a.zip"
         self.write("assets/data/releases.json", json.dumps(data))
         self.assertFinds("下载地址不是 GitHub 地址")
+
+    def test_missing_platform_and_checksum(self):
+        data = json.loads(json.dumps(RELEASES))
+        data["latest"]["assets"]["macos_arm64"] = None
+        data["latest"]["assets"]["windows_x64"]["sha256"] = None
+        self.write("assets/data/releases.json", json.dumps(data))
+        self.assertFinds("缺少 macos_arm64", "内容不完整")
 
     def test_static_checksum_drift(self):
         self.write("index.html", page("index.html", body=BODY.replace(MAC_SHA, "c" * 64)))

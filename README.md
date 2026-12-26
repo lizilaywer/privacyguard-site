@@ -5,7 +5,7 @@ PrivacyGuard（脱敏卫士）官网的源文件。
 - 线上地址：<https://lizilaywer.github.io/privacyguard-site/>
 - 软件仓库：<https://lizilaywer/PrivacyGuard>
 
-一个纯静态的小网站，共三页（首页、下载页、隐私说明），不加载任何第三方字体、脚本和统计代码，
+一个纯静态的小网站，共四页（首页、下载页、[更新记录](https://lizilaywer.github.io/privacyguard-site/updates.html)、隐私说明），不加载任何第三方字体、脚本和统计代码，
 没有构建工具，也没有第三方依赖。
 
 > **如果你是 AI 助手，或者第一次接手这个项目的协作者：请先读 [AGENTS.md](AGENTS.md)。**
@@ -43,6 +43,12 @@ python -m http.server 8765 --bind 127.0.0.1
 GitHub Pages，一两分钟后生效。也可以在仓库的 Actions 页面手动运行「发布网站」。
 发布前请读 [docs/HANDBOOK.md](docs/HANDBOOK.md) 的「发布流程」。
 
+## 软件更新如何同步
+
+网站每半小时检查一次公开发布和软件主分支的更新日志。版本号、更新记录、两端下载按钮和校验值一起生成，检查通过才部署。也可在 Actions 里立即运行「同步版本信息」。开发记录、正式包和已撤回版本分开标注。国内网盘保留原有版本和独立校验值。
+
+同步流程、附件命名和本机验证见[操作手册第 4.4 节](docs/HANDBOOK.md)。
+
 ## 修改记录
 
 - [`CHANGELOG.md`](CHANGELOG.md)：网站每一次变化
@@ -59,7 +65,7 @@ GitHub Pages，一两分钟后生效。也可以在仓库的 Actions 页面手�
 
 Copyright © 2026 汪立（lizilaywer）。可以自由使用、修改和分发；分发修改版时，同样要以 GPL-3.0 授权，并保留版权和许可声明。
 
-授权范围包括：三个页面的文字与版式、样式、脚本、`tools/` 里的脚本、虚构样例和截图、以及这些文档。
+授权范围包括：四个页面的文字与版式、样式、脚本、`tools/` 里的脚本、虚构样例和截图、以及这些文档。
 
 - 软件仓库：<https://github.com/lizilaywer/PrivacyGuard>（同为 GPL-3.0）。
 - 样例 PDF 里嵌入的字体子集是文档的一部分，按字体自身的许可使用，不在 GPL-3.0 的授权范围内。

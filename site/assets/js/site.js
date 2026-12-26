@@ -5,7 +5,6 @@
 
   var doc = document;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var GITHUB_PREFIX = 'https://github.com/';
 
   /* 导航：滚动后加投影线 */
   var nav = doc.querySelector('.nav');
@@ -437,39 +436,44 @@
     sync();
   });
 
-  /* 版本信息：由 data/releases.json 填充；读取失败（如本地直接打开）时沿用页面里的静态内容 */
-  var releaseNodes = doc.querySelectorAll('[data-rel]');
-  if (releaseNodes.length && window.fetch) {
-    var safeHref = function (url) { return typeof url === 'string' && url.indexOf(GITHUB_PREFIX) === 0 ? url : ''; };
-    var formatSize = function (bytes) { return '约 ' + Math.round(bytes / 1000000) + ' MB'; };
-    var formatDate = function (iso) {
-      var parts = String(iso || '').slice(0, 10).split('-');
-      return parts.length === 3 ? parts[0] + ' 年 ' + Number(parts[1]) + ' 月 ' + Number(parts[2]) + ' 日' : '';
-    };
-    window.fetch('assets/data/releases.json', { cache: 'no-cache' }).then(function (response) {
-      return response.ok ? response.json() : null;
-    }).then(function (data) {
-      var release = data && data.latest;
-      if (!release) return;
-      var mac = (release.assets || {}).macos_arm64 || {};
-      var win = (release.assets || {}).windows_x64 || {};
-      var values = {
-        version: release.tag,
-        date: formatDate(release.published_at),
-        'size-mac': formatSize(mac.size),
-        'href-mac': safeHref(mac.url),
-        'date-mac': mac.published_at ? formatDate(mac.published_at) : '',
-        'size-win': formatSize(win.size),
-        'href-win': safeHref(win.url),
-        'date-win': win.published_at ? formatDate(win.published_at) : ''
-      };
-      releaseNodes.forEach(function (el) {
-        var key = el.getAttribute('data-rel');
-        var value = values[key];
-        if (!value) return;
-        if (key.indexOf('href-') === 0) el.setAttribute('href', value);
-        else el.textContent = value;
+  /* 静态下载地址与校验值由同一次构建写入，不在访问时拼接不同版本。 */
+  var proof = doc.querySelector('.proof');
+  var timeline = doc.querySelector('.timeline');
+  if (proof && timeline) {
+    var selectDemo = function (state) {
+      proof.querySelectorAll('[data-show]').forEach(function (el) {
+        el.setAttribute('aria-pressed', String(el.dataset.show === state));
       });
-    }).catch(function () { /* 保持静态内容 */ });
+      proof.querySelectorAll('[data-state]').forEach(function (img) {
+        img.hidden = img.dataset.state !== state;
+      });
+    };
+    selectDemo('after');
+    proof.querySelectorAll('[data-show]').forEach(function (el) {
+      el.addEventListener('click', function () { selectDemo(el.dataset.show); });
+    });
+    var filters = doc.querySelectorAll('[data-filter]');
+    var selectFilter = function (key) {
+      var count = 0;
+      filters.forEach(function (el) { el.setAttribute('aria-pressed', String(el.dataset.filter === key)); });
+      timeline.querySelectorAll('[data-kind]').forEach(function (item) {
+        item.hidden = key !== 'all' && item.dataset.kind !== key;
+        if (!item.hidden) count += 1;
+      });
+      doc.getElementById('filter-status').textContent = '正在显示 ' + count + ' 条记录';
+    };
+    filters.forEach(function (el) {
+      el.addEventListener('click', function () { selectFilter(el.dataset.filter); });
+    });
+    var revealTarget = function () {
+      var target = doc.getElementById(location.hash.slice(1));
+      if (target && timeline.contains(target) && target.hidden) {
+        selectFilter('all');
+        target.scrollIntoView();
+      }
+    };
+    window.addEventListener('hashchange', revealTarget);
+    doc.querySelector('[data-rel="latest-anchor"]').addEventListener('click', function () { selectFilter('all'); });
+    proof.querySelector('a').addEventListener('click', function () { selectFilter('all'); });
   }
 })();

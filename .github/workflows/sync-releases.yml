@@ -1,20 +1,14 @@
-# 同步版本信息：每天从软件仓库（lizilaywer/PrivacyGuard）的 GitHub Releases
-# 读取版本、发布日期、文件大小、下载地址和 SHA-256，更新 site/assets/data/releases.json。
-#
-# 有变化就提交，并重新发布网站。
-# 用 GITHUB_TOKEN 推送的提交不会再触发其他工作流（GitHub 的防循环规则），
-# 所以这里直接调用“发布网站”工作流，而不是指望 push 事件。
-#
-# 如果软件仓库发了新版、而页面里的静态内容（版本记录表、校验值、静态下载链接）还没跟着改，
-# 发布前检查会不通过，本次同步就此停下，网站保持上一个一致的版本——
-# 这是故意的：请按 docs/HANDBOOK.md 里“发新版”的步骤把两个页面一起改好再提交。
-
+# 主分支版本记录与正式发布一起同步。校验不通过时保留整套现有页面。
 name: 同步版本信息
 
 on:
   schedule:
-    - cron: "37 3 * * *" # 每天北京时间 11:37
+    - cron: "17,47 * * * *"
   workflow_dispatch:
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -23,33 +17,40 @@ permissions:
 
 jobs:
   sync:
-    name: 同步 releases.json
+    name: 同步更新记录和下载
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      revision: ${{ steps.commit.outputs.revision }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: 从 GitHub Releases 读取
+      - name: 生成公开数据和静态页面
         run: python tools/sync_releases.py
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: 发布前检查
-        run: python tools/check_site.py
-      - name: 有变化就提交
+      - name: 校验同步结果
+        run: |
+          python tools/check_site.py
+          python tools/sync_releases.py --offline --check
+          python -m unittest discover -s tools -p "test_*.py"
+      - name: 仅提交生成文件
         id: commit
         run: |
-          if git diff --quiet -- site/assets/data/releases.json; then
+          git add site/assets/data/releases.json site/index.html site/download.html site/updates.html
+          if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "版本信息没有变化"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add site/assets/data/releases.json
-            git commit -m "chore(releases): 同步 GitHub Releases 的版本信息"
-            git push
+            git commit -m "chore(releases): 同步更新记录和两端便携包"
+            git push origin HEAD:main
+            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -58,3 +59,5 @@ jobs:
     needs: sync
     if: needs.sync.outputs.changed == 'true'
     uses: ./.github/workflows/pages.yml
+    with:
+      revision: ${{ needs.sync.outputs.revision }}

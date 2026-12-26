@@ -1,4 +1,4 @@
-"""给三个页面的样式、脚本缓存键各加一（改了 site.css / site.js 之后运行）。
+"""给四个页面的样式、脚本缓存键各加一（改了 site.css / site.js 之后运行）。
 
 用法： python tools/bump_cache.py css   # 只升样式
        python tools/bump_cache.py js    # 只升脚本
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / "site" / name for name in ("index.html", "download.html", "privacy.html")]
+PAGES = [ROOT / "site" / name for name in ("index.html", "download.html", "privacy.html", "updates.html")]
 
 if __name__ == "__main__":
     wanted = [arg for arg in sys.argv[1:] if arg in ("css", "js")] or ["css", "js"]
