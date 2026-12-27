@@ -59,6 +59,21 @@ class SyncTest(unittest.TestCase):
         self.assertIn("复核栏保留选中位置。", history)
         self.assertNotIn("/releases/tag/v40.4.2", history)
 
+    def test_orientation_preview_and_previous_download_remain_distinct(self):
+        data = sync.build([release("40.4.2", name="PrivacyGuard v40.4.2 · 方向复核",
+                                   body="- 先预览，再决定是否旋转。"),
+                           release("40.4.1"), release()], LOG)
+        page = render("updates", source("updates"), data)
+        self.assertEqual(page.count('id="v40-4-2"'), 1)
+        self.assertIn("先预览，再决定是否旋转。", page)
+        for name in ("scan-direction.png", "wrap-confirm.png"):
+            self.assertIn('src="assets/img/' + name + '"', page)
+            self.assertTrue((sync.ROOT / "site" / "assets" / "img" / name).is_file())
+        download = render("download", source("download"), data)
+        self.assertIn("releases/tag/v40.4.1", download)
+        for platform in ("win", "mac"):
+            self.assertIn(f'data-rel="version-{platform}">v40.4.2<', download)
+
     def test_older_patch_does_not_replace_current(self):
         data = sync.build([release("40.3.9", published_at="2027-01-02T05:00:00Z"), release()], LOG)
         self.assertEqual(data["latest"]["tag"], "v40.4.0")

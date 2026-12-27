@@ -9,7 +9,7 @@
         <div class="cap-copy">
           <p class="cap-num">不一样 · 画框</p>
           <h3>在文字上画个框，<br>整份文档一起处理</h3>
-          <p>打开 PDF，用鼠标在要处理的文字上拖一个框。软件立刻识别出框里的文字，弹窗让你确认。只要勾上「根据已识别的文字查找全文并遮罩」，同一份文档里所有相同的内容就一次处理完，不用一页一页地找。</p>
+          <p>打开 PDF，在要处理的文字上拖一个框，核对识别结果。勾选「根据已识别的文字查找全文并遮罩」，就能在整份文档里找这个词。遇到分成两行的词，先看两段原文，确认后一起遮住。</p>
           <ul class="checks">
             <li>文字版直接读取；扫描件自动识别框中的文字</li>
             <li>识别结果可以修改，改准了再全文查找</li>
@@ -142,7 +142,7 @@
         </article>
         <article class="card">
           <span class="card-shot"><img src="assets/img/ui-search.webp" width="1600" height="1000" loading="lazy" alt="软件右侧的全文搜索面板：搜索“云麓”，找到 15 处结果"><span class="fic">扫描件虚构示例</span></span>
-          <div class="card-body"><h3>全文搜索，点一下就定位</h3><p>文字版和扫描页都能搜。点一条结果就跳到那一页，命中处闪烁高亮。</p></div>
+          <div class="card-body"><h3>全文搜索，点一下就定位</h3><p>文字版和扫描页都能搜。输入完整的“提交”，即使“提”在行尾、“交”在下一行，也可以点开跨行结果核对两处高亮。</p></div>
         </article>
         <article class="card">
           <span class="card-shot card-shot--natural"><img src="assets/img/ui-export-options.webp" width="660" height="570" loading="lazy" alt="PDF 导出方式对话框：提示发现附件、链接、批注各一处，可选保持版式、清理隐藏信息或纯图导出"></span>
@@ -164,8 +164,12 @@
           <span class="card-shot"><img src="assets/img/ui-settings-rules.webp" width="1015" height="622" loading="lazy" alt="高级设置里的通用规则面板：身份证号、手机号、日期时间、出生年月、住址、邮箱、银行卡号、统一社会信用代码、固定电话等已勾选"></span>
           <div class="card-body"><h3>17 条内置规则，按需勾选</h3><p>身份证号、手机号、住址、车牌、护照……其中几条会再核对一次校验位，减少误报。</p></div>
         </article>
-        <article class="card card--text">
-          <div class="card-body"><h3><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>扫描件与混合 PDF</h3><p>有文字层就直接读取，没有文字层的图片区域自动 OCR。识别模型放在本机，离线运行。</p></div>
+        <article class="card" id="scan-direction">
+          <a class="card-shot card-shot--contain card-shot--label" href="assets/img/scan-direction.png" aria-label="放大查看方向复核窗口">
+            <img src="assets/img/scan-direction.png" width="1035" height="945" loading="lazy" alt="第 2 页横放，转正预览里的两处“凭证”都标上了绿框">
+            <span class="fic">扫描件虚构示例</span>
+          </a>
+          <div class="card-body"><h3>横着扫进来的页，也能查找</h3><p>文字层直接读取，扫描图片在本机识别。遇到横放或倒置的页，打开「查看识别方向」核对绿框。关闭预览保留原排版，需要时再转正。</p></div>
         </article>
         <article class="card card--text">
           <div class="card-body"><h3><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>称谓人名</h3><p>专项规则：识别“被告人”“原告”“辩护人”等称谓后面的姓名。默认关闭，需要时再打开。</p></div>

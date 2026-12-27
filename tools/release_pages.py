@@ -41,6 +41,7 @@ NOTES = {
 }
 
 PICTURES = {
+    "v40.4.2": ("scan-direction.png", "横放的虚构扫描页向左转了 90°，两处“凭证”都有绿色边框", 1035, 945),
     "v40.4.1": ("wrap-confirm.png", "扫描件虚构示例，核对两处跨行的“提交”再一起遮住", 834, 579),
     "v40.4.0": ("wrap-review.png", "在复核栏查看跨行姓名的两个位置", 2193, 1305),
     "v40.3.7": ("ui-grid.webp", "在缩略图视图中浏览多页 PDF", 1600, 1000),
@@ -97,7 +98,7 @@ def photo(tag):
     if tag not in PICTURES:
         return ""
     name, text, w, h = PICTURES[tag]
-    caption = "扫描件虚构示例" if tag == "v40.4.1" else "功能示意"
+    caption = "扫描件虚构示例" if tag in {"v40.4.1", "v40.4.2"} else "功能示意"
     return f"""<a class="update-photo" href="assets/img/{name}">
               <img loading="lazy" width="{w}" height="{h}" src="assets/img/{name}" alt="{text}">
               <span>{caption} · 点击看大图</span>

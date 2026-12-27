@@ -18,6 +18,8 @@
 
 ### 新增
 
+- 软件 v40.4.2 的更新记录和首页展示同一张方向复核实拍。点击放大可看到原本横放的第 2 页和两处“凭证”的绿框。首页补充跨行词需确认的说明。涉及 `tools/frag_features.html`、`tools/release_pages.py`、`tools/test_sync_releases.py`、`site/index.html`、`site/assets/img/scan-direction.png` 和 `docs/DEVLOG.md`。
+
 - 软件 v40.4.1 的更新记录配上跨行确认实图。点击图片可以放大查看两处“提交”的上下两段。涉及 `tools/release_pages.py` 和 `site/assets/img/wrap-confirm.png`。
 
 ## [1.4.0] - 2026-12-26
