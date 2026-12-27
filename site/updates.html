@@ -65,8 +65,8 @@
         <h1>更新记录</h1>
         <p>每次升级改了什么，哪些地方需要留意，都可以在这里查到。</p>
         <div class="updates-actions">
-          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.0</span></a>
-          <a class="update-link" data-rel="latest-anchor" href="#v40-4-0">查看本次更新 ↓</a>
+          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.1</span></a>
+          <a class="update-link" data-rel="latest-anchor" href="#v40-4-1">查看本次更新 ↓</a>
         </div>
       </div>
       <figure class="proof">
@@ -97,11 +97,26 @@
       <p class="visually-hidden" role="status" id="filter-status"></p>
       <div class="timeline">
         <!-- timeline -->
+        <article class="update-entry" id="v40-4-1" data-kind="release">
+          <div class="update-date"><time datetime="2026-12-27">2026-12-27</time><a href="#v40-4-1">v40.4.1</a></div>
+          <div class="update-body">
+            <div>
+              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <h3>扫描件跨行识别与预览确认</h3>
+              <ul><li>扫描件里，“提”在上一行、“交”在下一行时，输入完整的“提交”即可查找。改善了密排行、短末行的识别，保留首轮找到的关键词和手机号。</li><li>框选查全文和自定义关键词都会展示跨行预览。核对两段橙框后，可一起遮住当前显示的一至两处，也可以逐条确认。</li><li>每处跨行匹配只写一次替换文字。导出前会提示哪些位置尚未遮住，保存后可立即继续复核。</li><li>沿用原有离线 OCR 引擎和模型。便携包新增中文扫描件的跨行确认自检。</li></ul>
+              <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.1" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+            </div>
+            <a class="update-photo" href="assets/img/wrap-confirm.png">
+              <img loading="lazy" width="834" height="579" src="assets/img/wrap-confirm.png" alt="扫描件虚构示例，核对两处跨行的“提交”再一起遮住">
+              <span>扫描件虚构示例 · 点击看大图</span>
+            </a>
+          </div>
+        </article>
         <article class="update-entry" id="v40-4-0" data-kind="release">
           <div class="update-date"><time datetime="2026-12-26">2026-12-26</time><a href="#v40-4-0">v40.4.0</a></div>
           <div class="update-body">
             <div>
-              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <div class="update-meta"><span>正式发布</span>Windows · macOS</div>
               <h3>换行的姓名，可以一起遮了</h3>
               <ul><li>查找完整姓名，核对上下两处高亮。确认一次，两段都遮住，替换文字只写一次。</li><li>框选全文和设置里的关键词都按完整短语处理。把“2025年”换成“2026”，不会单独改掉其他“年”字。</li><li>改善扫描件紧邻文字和红印附近的定位。导出复查发现内容疑点时，可以返回检查或继续保存。</li><li>修复 Word 预览切换、同段软换行和表格替换问题。调整页面或恢复草稿后，遮罩和书签跟着原页走。</li></ul>
               <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.0" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>

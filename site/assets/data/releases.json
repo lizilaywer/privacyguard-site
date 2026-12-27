@@ -2,29 +2,37 @@
   "_comment": "由 tools/sync_releases.py 从 GitHub Releases 和 CHANGELOG.md 生成，不要手工编辑。",
   "source": "https://github.com/lizilaywer/PrivacyGuard/releases",
   "latest": {
-    "tag": "v40.4.0",
-    "published_at": "2026-12-26",
-    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.0",
+    "tag": "v40.4.1",
+    "published_at": "2026-12-27",
+    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.1",
     "assets": {
       "windows_x64": {
-        "file": "PrivacyGuard-v40.4.0-Windows-Portable.zip",
-        "size": 374979489,
-        "sha256": "c30f82a4c77c00b27a68da3751f9e34853c2364915de24e6e631f2acca56c17b",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.0/PrivacyGuard-v40.4.0-Windows-Portable.zip",
-        "published_at": "2026-12-26",
-        "release_tag": "v40.4.0"
+        "file": "PrivacyGuard-v40.4.1-Windows-Portable.zip",
+        "size": 371508196,
+        "sha256": "2372a72f392c5d8c186b511d7a4f8577e1d8467eda42301adcc6058d4afbd2bb",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.1/PrivacyGuard-v40.4.1-Windows-Portable.zip",
+        "published_at": "2026-12-27",
+        "release_tag": "v40.4.1"
       },
       "macos_arm64": {
-        "file": "PrivacyGuard-40.4.0-macOS-arm64-portable.zip",
-        "size": 316986846,
-        "sha256": "435d0e86f2bf21813d1c92e95a6f8fd1fa50895e2ddc2fe93a66459313f473f8",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.0/PrivacyGuard-40.4.0-macOS-arm64-portable.zip",
-        "published_at": "2026-12-26",
-        "release_tag": "v40.4.0"
+        "file": "PrivacyGuard-40.4.1-macOS-arm64-portable.zip",
+        "size": 317019980,
+        "sha256": "19c29b85a70afba8e052aaf2a34c1cd90f5d7b3fde7cb779c79c4e793a9dbccf",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.1/PrivacyGuard-40.4.1-macOS-arm64-portable.zip",
+        "published_at": "2026-12-27",
+        "release_tag": "v40.4.1"
       }
     }
   },
   "releases": [
+    {
+      "tag": "v40.4.1",
+      "published_at": "2026-12-27",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ]
+    },
     {
       "tag": "v40.4.0",
       "published_at": "2026-12-26",
@@ -57,6 +65,23 @@
     }
   ],
   "updates": [
+    {
+      "tag": "v40.4.1",
+      "published_at": "2026-12-27",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "title": "扫描件跨行识别与预览确认",
+      "notes": [
+        "扫描件里，“提”在上一行、“交”在下一行时，输入完整的“提交”即可查找。改善了密排行、短末行的识别，保留首轮找到的关键词和手机号。",
+        "框选查全文和自定义关键词都会展示跨行预览。核对两段橙框后，可一起遮住当前显示的一至两处，也可以逐条确认。",
+        "每处跨行匹配只写一次替换文字。导出前会提示哪些位置尚未遮住，保存后可立即继续复核。",
+        "沿用原有离线 OCR 引擎和模型。便携包新增中文扫描件的跨行确认自检。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.1"
+    },
     {
       "tag": "v40.4.0",
       "published_at": "2026-12-26",
