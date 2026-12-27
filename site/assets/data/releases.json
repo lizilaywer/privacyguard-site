@@ -2,29 +2,37 @@
   "_comment": "由 tools/sync_releases.py 从 GitHub Releases 和 CHANGELOG.md 生成，不要手工编辑。",
   "source": "https://github.com/lizilaywer/PrivacyGuard/releases",
   "latest": {
-    "tag": "v40.4.1",
-    "published_at": "2026-12-27",
-    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.1",
+    "tag": "v40.4.2",
+    "published_at": "2026-12-28",
+    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.2",
     "assets": {
       "windows_x64": {
-        "file": "PrivacyGuard-v40.4.1-Windows-Portable.zip",
-        "size": 371508196,
-        "sha256": "2372a72f392c5d8c186b511d7a4f8577e1d8467eda42301adcc6058d4afbd2bb",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.1/PrivacyGuard-v40.4.1-Windows-Portable.zip",
-        "published_at": "2026-12-27",
-        "release_tag": "v40.4.1"
+        "file": "PrivacyGuard-v40.4.2-Windows-Portable.zip",
+        "size": 371632101,
+        "sha256": "0976e4e60edbe9e31eb8c0de2cc9b23b87645a6d52f9c72e3879dd804527c11a",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.2/PrivacyGuard-v40.4.2-Windows-Portable.zip",
+        "published_at": "2026-12-28",
+        "release_tag": "v40.4.2"
       },
       "macos_arm64": {
-        "file": "PrivacyGuard-40.4.1-macOS-arm64-portable.zip",
-        "size": 317019980,
-        "sha256": "19c29b85a70afba8e052aaf2a34c1cd90f5d7b3fde7cb779c79c4e793a9dbccf",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.1/PrivacyGuard-40.4.1-macOS-arm64-portable.zip",
-        "published_at": "2026-12-27",
-        "release_tag": "v40.4.1"
+        "file": "PrivacyGuard-40.4.2-macOS-arm64-portable.zip",
+        "size": 317143704,
+        "sha256": "a08db95efbdaacfa9e3405147d7343e153d598744024f97db1a452f605fbec93",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.2/PrivacyGuard-40.4.2-macOS-arm64-portable.zip",
+        "published_at": "2026-12-28",
+        "release_tag": "v40.4.2"
       }
     }
   },
   "releases": [
+    {
+      "tag": "v40.4.2",
+      "published_at": "2026-12-28",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ]
+    },
     {
       "tag": "v40.4.1",
       "published_at": "2026-12-27",
@@ -65,6 +73,23 @@
     }
   ],
   "updates": [
+    {
+      "tag": "v40.4.2",
+      "published_at": "2026-12-28",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "title": "横放、倒置的扫描页也能直接查找和脱敏",
+      "notes": [
+        "不必先逐页转正。 输入完整关键词，软件根据文字方向识别，把遮罩放回原页。默认保留页面方向，原件不变。",
+        "想转正时，先看预览。 在“脱敏复核”里打开“查看识别方向”，可旋转本页，或按建议批量转正方向明确的页面。支持撤销。",
+        "分成两行的词可以一起核对。 改善了行距紧、文字略斜和行尾长短不一的扫描件。确认后分段遮住，替换词只写一次。",
+        "遮罩更贴近笔画。 修正了侧放表格里的窄框、单字行笔画缺角和部分紧邻文字被多遮的问题。沿用原有本地 OCR 引擎和模型。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.2"
+    },
     {
       "tag": "v40.4.1",
       "published_at": "2026-12-27",

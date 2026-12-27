@@ -65,8 +65,8 @@
         <h1>更新记录</h1>
         <p>每次升级改了什么，哪些地方需要留意，都可以在这里查到。</p>
         <div class="updates-actions">
-          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.1</span></a>
-          <a class="update-link" data-rel="latest-anchor" href="#v40-4-1">查看本次更新 ↓</a>
+          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.2</span></a>
+          <a class="update-link" data-rel="latest-anchor" href="#v40-4-2">查看本次更新 ↓</a>
         </div>
       </div>
       <figure class="proof">
@@ -97,11 +97,26 @@
       <p class="visually-hidden" role="status" id="filter-status"></p>
       <div class="timeline">
         <!-- timeline -->
+        <article class="update-entry" id="v40-4-2" data-kind="release">
+          <div class="update-date"><time datetime="2026-12-28">2026-12-28</time><a href="#v40-4-2">v40.4.2</a></div>
+          <div class="update-body">
+            <div>
+              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <h3>横放、倒置的扫描页也能直接查找和脱敏</h3>
+              <ul><li>不必先逐页转正。 输入完整关键词，软件根据文字方向识别，把遮罩放回原页。默认保留页面方向，原件不变。</li><li>想转正时，先看预览。 在“脱敏复核”里打开“查看识别方向”，可旋转本页，或按建议批量转正方向明确的页面。支持撤销。</li><li>分成两行的词可以一起核对。 改善了行距紧、文字略斜和行尾长短不一的扫描件。确认后分段遮住，替换词只写一次。</li><li>遮罩更贴近笔画。 修正了侧放表格里的窄框、单字行笔画缺角和部分紧邻文字被多遮的问题。沿用原有本地 OCR 引擎和模型。</li></ul>
+              <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.2" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+            </div>
+            <a class="update-photo" href="assets/img/scan-direction.png">
+              <img loading="lazy" width="1035" height="945" src="assets/img/scan-direction.png" alt="横放的虚构扫描页向左转了 90°，两处“凭证”都有绿色边框">
+              <span>扫描件虚构示例 · 点击看大图</span>
+            </a>
+          </div>
+        </article>
         <article class="update-entry" id="v40-4-1" data-kind="release">
           <div class="update-date"><time datetime="2026-12-27">2026-12-27</time><a href="#v40-4-1">v40.4.1</a></div>
           <div class="update-body">
             <div>
-              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <div class="update-meta"><span>正式发布</span>Windows · macOS</div>
               <h3>扫描件跨行识别与预览确认</h3>
               <ul><li>扫描件里，“提”在上一行、“交”在下一行时，输入完整的“提交”即可查找。改善了密排行、短末行的识别，保留首轮找到的关键词和手机号。</li><li>框选查全文和自定义关键词都会展示跨行预览。核对两段橙框后，可一起遮住当前显示的一至两处，也可以逐条确认。</li><li>每处跨行匹配只写一次替换文字。导出前会提示哪些位置尚未遮住，保存后可立即继续复核。</li><li>沿用原有离线 OCR 引擎和模型。便携包新增中文扫描件的跨行确认自检。</li></ul>
               <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.1" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
