@@ -41,6 +41,7 @@ NOTES = {
 }
 
 PICTURES = {
+    "v40.4.1": ("wrap-confirm.png", "扫描件虚构示例，核对两处跨行的“提交”再一起遮住", 834, 579),
     "v40.4.0": ("wrap-review.png", "在复核栏查看跨行姓名的两个位置", 2193, 1305),
     "v40.3.7": ("ui-grid.webp", "在缩略图视图中浏览多页 PDF", 1600, 1000),
     "v40.3.4": ("ui-settings-rules.webp", "在设置中添加自己的关键词规则", 1015, 622),
@@ -96,9 +97,10 @@ def photo(tag):
     if tag not in PICTURES:
         return ""
     name, text, w, h = PICTURES[tag]
+    caption = "扫描件虚构示例" if tag == "v40.4.1" else "功能示意"
     return f"""<a class="update-photo" href="assets/img/{name}">
               <img loading="lazy" width="{w}" height="{h}" src="assets/img/{name}" alt="{text}">
-              <span>功能示意 · 点击看大图</span>
+              <span>{caption} · 点击看大图</span>
             </a>"""
 
 
