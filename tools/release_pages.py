@@ -95,6 +95,21 @@ def anchor(tag):
 
 
 def photo(tag):
+    if tag == "v40.4.3":
+        return """<div class="update-photo" data-comparison="before">
+              <div class="switcher" role="group" aria-label="切换水印处理前后实图">
+                <button type="button" data-show="before" aria-pressed="true">打开时</button>
+                <button type="button" data-show="after" aria-pressed="false">去水印后</button>
+              </div>
+              <a data-state="before" href="assets/img/watermark-open.png">
+                <img loading="lazy" width="1240" height="820" src="assets/img/watermark-open.png" alt="虚构会议纪要上有浅蓝色斜排水印，右上方提示是否去除全文水印">
+                <span>虚构示例 · 点击放大查看提示</span>
+              </a>
+              <a data-state="after" href="assets/img/watermark-result.png">
+                <img loading="lazy" width="1240" height="820" src="assets/img/watermark-result.png" alt="同一份虚构纪要，浅蓝色水印消失，三段正文仍在，提示可撤销">
+                <span>虚构示例 · 点击放大查看结果</span>
+              </a>
+            </div>"""
     if tag not in PICTURES:
         return ""
     name, text, w, h = PICTURES[tag]

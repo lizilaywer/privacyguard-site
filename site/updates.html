@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://lizilaywer.github.io/privacyguard-site/updates.html">
   <meta property="og:url" content="https://lizilaywer.github.io/privacyguard-site/updates.html">
-  <link rel="stylesheet" href="assets/css/site.css?v=40">
+  <link rel="stylesheet" href="assets/css/site.css?v=41">
   <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -105,6 +105,20 @@
               <h3>打开 PDF 先提示，确认后再去水印</h3>
               <ul><li>第一页显示后，在本机抽查最多 6 页，不调用 OCR。发现疑似水印时，点“是，去水印”检查全文，也可以继续阅读或稍后手动检查。</li><li>可以处理常见斜排文字、部分浅色平铺水印和独立水印批注。改进了对银行账号、表头、封面标题和印章的保护。</li><li>只修改工作副本。先核对其余文字与图形，再重新打开验证。处理中可取消，完成后可撤销或重做。</li><li>没有提示也可能有水印。印进扫描底图的内容会保留。请复核正文、印章与遮罩，敏感信息仍需单独脱敏。</li></ul>
               <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md" rel="noopener">查看源码日志<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+            </div>
+            <div class="update-photo" data-comparison="before">
+              <div class="switcher" role="group" aria-label="切换水印处理前后实图">
+                <button type="button" data-show="before" aria-pressed="true">打开时</button>
+                <button type="button" data-show="after" aria-pressed="false">去水印后</button>
+              </div>
+              <a data-state="before" href="assets/img/watermark-open.png">
+                <img loading="lazy" width="1240" height="820" src="assets/img/watermark-open.png" alt="虚构会议纪要上有浅蓝色斜排水印，右上方提示是否去除全文水印">
+                <span>虚构示例 · 点击放大查看提示</span>
+              </a>
+              <a data-state="after" href="assets/img/watermark-result.png">
+                <img loading="lazy" width="1240" height="820" src="assets/img/watermark-result.png" alt="同一份虚构纪要，浅蓝色水印消失，三段正文仍在，提示可撤销">
+                <span>虚构示例 · 点击放大查看结果</span>
+              </a>
             </div>
           </div>
         </article>
@@ -333,6 +347,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=18" defer></script>
+<script src="assets/js/site.js?v=19" defer></script>
 </body>
 </html>

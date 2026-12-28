@@ -59,6 +59,24 @@ class SyncTest(unittest.TestCase):
         self.assertIn("复核栏保留选中位置。", history)
         self.assertNotIn("/releases/tag/v40.4.2", history)
 
+    def test_watermark_comparison_and_rollback_survive_release_sync(self):
+        data = sync.build([release("40.4.3", name="PrivacyGuard v40.4.3 · 水印提示",
+                                   body="- 确认后再去水印。"),
+                           release("40.4.2"), release()], LOG)
+        page = render("updates", source("updates"), data)
+        self.assertEqual(page.count('id="v40-4-3"'), 1)
+        self.assertIn("确认后再去水印。", page)
+        self.assertIn('data-comparison="before"', page)
+        self.assertIn('src="assets/img/wrap-after.png"', page)
+        for name in ("watermark-open.png", "watermark-result.png", "scan-direction.png"):
+            self.assertEqual(page.count('src="assets/img/' + name + '"'), 1)
+            self.assertIn('href="assets/img/' + name + '"', page)
+            self.assertTrue((sync.ROOT / "site" / "assets" / "img" / name).is_file())
+        download = render("download", source("download"), data)
+        self.assertIn("releases/tag/v40.4.2", download)
+        for platform in ("win", "mac"):
+            self.assertIn(f'data-rel="version-{platform}">v40.4.3<', download)
+
     def test_orientation_preview_and_previous_download_remain_distinct(self):
         data = sync.build([release("40.4.2", name="PrivacyGuard v40.4.2 · 方向复核",
                                    body="- 先预览，再决定是否旋转。"),

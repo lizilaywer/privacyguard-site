@@ -935,6 +935,8 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 .update-photo img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid var(--line); }
 .update-photo span { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-3); }
 .update-photo:hover img { border-color: var(--brand); }
+.update-photo [data-state]:not([hidden]) { display: block; margin-top: 12px; }
+.card-body .update-link:hover { text-decoration: underline; }
 .history-more { text-align: center; margin: 28px 0 0; }
 @media (max-width: 980px) {
   .updates-head { grid-template-columns: 1fr; gap: 32px; }

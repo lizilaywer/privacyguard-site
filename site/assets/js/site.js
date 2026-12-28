@@ -440,17 +440,19 @@
   var proof = doc.querySelector('.proof');
   var timeline = doc.querySelector('.timeline');
   if (proof && timeline) {
-    var selectDemo = function (state) {
-      proof.querySelectorAll('[data-show]').forEach(function (el) {
-        el.setAttribute('aria-pressed', String(el.dataset.show === state));
+    doc.querySelectorAll('.proof, [data-comparison]').forEach(function (demo) {
+      var selectDemo = function (state) {
+        demo.querySelectorAll('[data-show]').forEach(function (el) {
+          el.setAttribute('aria-pressed', String(el.dataset.show === state));
+        });
+        demo.querySelectorAll('[data-state]').forEach(function (item) {
+          item.hidden = item.dataset.state !== state;
+        });
+      };
+      selectDemo(demo.dataset.comparison || 'after');
+      demo.querySelectorAll('[data-show]').forEach(function (el) {
+        el.addEventListener('click', function () { selectDemo(el.dataset.show); });
       });
-      proof.querySelectorAll('[data-state]').forEach(function (img) {
-        img.hidden = img.dataset.state !== state;
-      });
-    };
-    selectDemo('after');
-    proof.querySelectorAll('[data-show]').forEach(function (el) {
-      el.addEventListener('click', function () { selectDemo(el.dataset.show); });
     });
     var filters = doc.querySelectorAll('[data-filter]');
     var selectFilter = function (key) {
