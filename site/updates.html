@@ -97,6 +97,17 @@
       <p class="visually-hidden" role="status" id="filter-status"></p>
       <div class="timeline">
         <!-- timeline -->
+        <article class="update-entry" id="v40-4-3" data-kind="log">
+          <div class="update-date"><time datetime="2026-12-28">2026-12-28</time><a href="#v40-4-3">v40.4.3</a></div>
+          <div class="update-body">
+            <div>
+              <div class="update-meta"><span>开发记录</span></div>
+              <h3>打开 PDF 先提示，确认后再去水印</h3>
+              <ul><li>第一页显示后，在本机抽查最多 6 页，不调用 OCR。发现疑似水印时，点“是，去水印”检查全文，也可以继续阅读或稍后手动检查。</li><li>可以处理常见斜排文字、部分浅色平铺水印和独立水印批注。改进了对银行账号、表头、封面标题和印章的保护。</li><li>只修改工作副本。先核对其余文字与图形，再重新打开验证。处理中可取消，完成后可撤销或重做。</li><li>没有提示也可能有水印。印进扫描底图的内容会保留。请复核正文、印章与遮罩，敏感信息仍需单独脱敏。</li></ul>
+              <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/blob/main/CHANGELOG.md" rel="noopener">查看源码日志<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+            </div>
+          </div>
+        </article>
         <article class="update-entry" id="v40-4-2" data-kind="release">
           <div class="update-date"><time datetime="2026-12-28">2026-12-28</time><a href="#v40-4-2">v40.4.2</a></div>
           <div class="update-body">
