@@ -59,6 +59,20 @@ class SyncTest(unittest.TestCase):
         self.assertIn("复核栏保留选中位置。", history)
         self.assertNotIn("/releases/tag/v40.4.2", history)
 
+    def test_watermark_review_preview_preserves_previous_comparison(self):
+        data = sync.build([release("40.4.4", body="- 核对橙框后确认。"), release("40.4.3")], LOG)
+        page = render("updates", source("updates"), data)
+        self.assertEqual(render("updates", page, data), page)
+        self.assertEqual(page.count('id="v40-4-4"'), 1)
+        self.assertEqual(page.count('href="assets/img/watermark-review.png"'), 1)
+        self.assertEqual(page.count('src="assets/img/watermark-review.png"'), 2)
+        self.assertTrue((sync.ROOT / "site/assets/img/watermark-review.png").is_file())
+        self.assertIn("核对橙框后确认。", page)
+        self.assertIn("虚构示例 · 点击看完整复核栏", page)
+        self.assertIn('src="assets/img/watermark-open.png"', page)
+        self.assertIn('src="assets/img/watermark-result.png"', page)
+        self.assertIn("releases/tag/v40.4.3", render("download", source("download"), data))
+
     def test_watermark_comparison_and_rollback_survive_release_sync(self):
         data = sync.build([release("40.4.3", name="PrivacyGuard v40.4.3 · 水印提示",
                                    body="- 确认后再去水印。"),

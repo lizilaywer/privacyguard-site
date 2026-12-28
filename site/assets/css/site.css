@@ -936,6 +936,10 @@ code, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 .update-photo span { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-3); }
 .update-photo:hover img { border-color: var(--brand); }
 .update-photo [data-state]:not([hidden]) { display: block; margin-top: 12px; }
+/* 复核栏很长。分别展示顶部的待确认项和底部的原图橙框。 */
+.update-photo.update-photo--review { max-width: 278px; align-self: center; }
+.update-photo--review img { aspect-ratio: 370 / 216; object-fit: cover; object-position: top; }
+.update-photo--review img + img { aspect-ratio: 370 / 198; object-position: bottom; margin-top: 6px; }
 .card-body .update-link:hover { text-decoration: underline; }
 .history-more { text-align: center; margin: 28px 0 0; }
 @media (max-width: 980px) {

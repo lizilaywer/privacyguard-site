@@ -95,6 +95,13 @@ def anchor(tag):
 
 
 def photo(tag):
+    if tag == "v40.4.4":
+        # 只在缩略图里省略复核栏中部空白，点击可查看同一张完整截图。
+        return """<a class="update-photo update-photo--review" href="assets/img/watermark-review.png">
+              <img loading="lazy" width="370" height="860" src="assets/img/watermark-review.png" alt="虚构扫描件，点击本页抗水印补查后，复核栏显示一处待确认的位置">
+              <img loading="lazy" width="370" height="860" src="assets/img/watermark-review.png" alt="橙框只圈住金额 5000，核对原图后可确认遮罩或排除">
+              <span>虚构示例 · 点击看完整复核栏</span>
+            </a>"""
     if tag == "v40.4.3":
         return """<div class="update-photo" data-comparison="before">
               <div class="switcher" role="group" aria-label="切换水印处理前后实图">
