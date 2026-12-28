@@ -65,8 +65,8 @@
         <h1>更新记录</h1>
         <p>每次升级改了什么，哪些地方需要留意，都可以在这里查到。</p>
         <div class="updates-actions">
-          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.3</span></a>
-          <a class="update-link" data-rel="latest-anchor" href="#v40-4-3">查看本次更新 ↓</a>
+          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.4</span></a>
+          <a class="update-link" data-rel="latest-anchor" href="#v40-4-4">查看本次更新 ↓</a>
         </div>
       </div>
       <figure class="proof">
@@ -97,11 +97,27 @@
       <p class="visually-hidden" role="status" id="filter-status"></p>
       <div class="timeline">
         <!-- timeline -->
+        <article class="update-entry" id="v40-4-4" data-kind="release">
+          <div class="update-date"><time datetime="2026-12-28">2026-12-28</time><a href="#v40-4-4">v40.4.4</a></div>
+          <div class="update-body">
+            <div>
+              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <h3>扫描件抗水印补查与原图确认</h3>
+              <ul><li>照常扫描或全文搜索。遇到可能受水印干扰的文字，软件会在本机限量补读，打开 PDF 时不启动 OCR。</li><li>有漏读时，点“脱敏复核 → 本页抗水印补查”。对照原图橙框确认后才会遮罩。跨行词分段核对，替换文字只写一次。</li><li>对同一关键词重查时，待确认的补读项会跟随本次替换内容。恢复已排除的补读项后，仍须核对原图再确认。</li><li>补查保留扫描底图。深色水印、重叠笔画和同名文字仍可能漏读或误读。请手工补框并重开导出文件核对。</li></ul>
+              <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.4" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+            </div>
+            <a class="update-photo update-photo--review" href="assets/img/watermark-review.png">
+              <img loading="lazy" width="370" height="860" src="assets/img/watermark-review.png" alt="虚构扫描件，点击本页抗水印补查后，复核栏显示一处待确认的位置">
+              <img loading="lazy" width="370" height="860" src="assets/img/watermark-review.png" alt="橙框只圈住金额 5000，核对原图后可确认遮罩或排除">
+              <span>虚构示例 · 点击看完整复核栏</span>
+            </a>
+          </div>
+        </article>
         <article class="update-entry" id="v40-4-3" data-kind="release">
           <div class="update-date"><time datetime="2026-12-28">2026-12-28</time><a href="#v40-4-3">v40.4.3</a></div>
           <div class="update-body">
             <div>
-              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <div class="update-meta"><span>正式发布</span>Windows · macOS</div>
               <h3>打开 PDF 先提示，确认后再去水印</h3>
               <ul><li>第一页显示后，在本机抽查最多 6 页，不调用 OCR。发现疑似水印时，点“是，去水印”检查全文，也可以继续阅读或稍后手动检查。</li><li>可以处理常见斜排文字、部分浅色平铺水印和独立水印批注。改进了对银行账号、表头、封面标题和印章的保护。</li><li>只修改工作副本。先核对其余文字与图形，再重新打开验证。处理中可取消，完成后可撤销或重做。</li><li>没有提示也可能有水印。印进扫描底图的内容会保留。请复核正文、印章与遮罩，敏感信息仍需单独脱敏。</li></ul>
               <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.3" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>

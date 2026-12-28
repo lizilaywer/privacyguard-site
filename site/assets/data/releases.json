@@ -2,29 +2,37 @@
   "_comment": "由 tools/sync_releases.py 从 GitHub Releases 和 CHANGELOG.md 生成，不要手工编辑。",
   "source": "https://github.com/lizilaywer/PrivacyGuard/releases",
   "latest": {
-    "tag": "v40.4.3",
+    "tag": "v40.4.4",
     "published_at": "2026-12-28",
-    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.3",
+    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.4",
     "assets": {
       "windows_x64": {
-        "file": "PrivacyGuard-v40.4.3-Windows-Portable.zip",
-        "size": 371666667,
-        "sha256": "0f4e3494720cb7891350d3f72da2c6990c78fa4898916577a3bf936f18d77ba4",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.3/PrivacyGuard-v40.4.3-Windows-Portable.zip",
+        "file": "PrivacyGuard-v40.4.4-Windows-Portable.zip",
+        "size": 371721882,
+        "sha256": "0420b9b5212167d471fc520447dbf837ac20ac265b81f0bffd6bd645c16f7f81",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.4/PrivacyGuard-v40.4.4-Windows-Portable.zip",
         "published_at": "2026-12-28",
-        "release_tag": "v40.4.3"
+        "release_tag": "v40.4.4"
       },
       "macos_arm64": {
-        "file": "PrivacyGuard-40.4.3-macOS-arm64-portable.zip",
-        "size": 317177368,
-        "sha256": "c4326d8b605389a5de2fbb3b28b6d2672db65cd8321091289f30fac5cf2d657b",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.3/PrivacyGuard-40.4.3-macOS-arm64-portable.zip",
+        "file": "PrivacyGuard-40.4.4-macOS-arm64-portable.zip",
+        "size": 317232905,
+        "sha256": "2ae63f990ee1936bd4e97642f43371ea9e3e0cb7852bbb4b8bc3609c40d3f946",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.4/PrivacyGuard-40.4.4-macOS-arm64-portable.zip",
         "published_at": "2026-12-28",
-        "release_tag": "v40.4.3"
+        "release_tag": "v40.4.4"
       }
     }
   },
   "releases": [
+    {
+      "tag": "v40.4.4",
+      "published_at": "2026-12-28",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ]
+    },
     {
       "tag": "v40.4.3",
       "published_at": "2026-12-28",
@@ -81,6 +89,23 @@
     }
   ],
   "updates": [
+    {
+      "tag": "v40.4.4",
+      "published_at": "2026-12-28",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "title": "扫描件抗水印补查与原图确认",
+      "notes": [
+        "照常扫描或全文搜索。遇到可能受水印干扰的文字，软件会在本机限量补读，打开 PDF 时不启动 OCR。",
+        "有漏读时，点“脱敏复核 → 本页抗水印补查”。对照原图橙框确认后才会遮罩。跨行词分段核对，替换文字只写一次。",
+        "对同一关键词重查时，待确认的补读项会跟随本次替换内容。恢复已排除的补读项后，仍须核对原图再确认。",
+        "补查保留扫描底图。深色水印、重叠笔画和同名文字仍可能漏读或误读。请手工补框并重开导出文件核对。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.4"
+    },
     {
       "tag": "v40.4.3",
       "published_at": "2026-12-28",
