@@ -2,29 +2,37 @@
   "_comment": "由 tools/sync_releases.py 从 GitHub Releases 和 CHANGELOG.md 生成，不要手工编辑。",
   "source": "https://github.com/lizilaywer/PrivacyGuard/releases",
   "latest": {
-    "tag": "v40.4.5",
+    "tag": "v40.4.6",
     "published_at": "2026-12-29",
-    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.5",
+    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.6",
     "assets": {
       "windows_x64": {
-        "file": "PrivacyGuard-v40.4.5-Windows-Portable.zip",
-        "size": 371762724,
-        "sha256": "a0d559fdc177810acee1453cdbb0878772934dadf448b3fc89a3a64edb34002c",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.5/PrivacyGuard-v40.4.5-Windows-Portable.zip",
+        "file": "PrivacyGuard-v40.4.6-Windows-Portable.zip",
+        "size": 371775884,
+        "sha256": "8562e3a6cd00413a680f724c4c1853db2ba4a28e4908d6cb545350451c1ce4f9",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.6/PrivacyGuard-v40.4.6-Windows-Portable.zip",
         "published_at": "2026-12-29",
-        "release_tag": "v40.4.5"
+        "release_tag": "v40.4.6"
       },
       "macos_arm64": {
-        "file": "PrivacyGuard-40.4.5-macOS-arm64-portable.zip",
-        "size": 317272444,
-        "sha256": "223ab5e342c8f265d50ce409752d6aa8c07f82cdf4393f8ad62a741cdd03d6b7",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.5/PrivacyGuard-40.4.5-macOS-arm64-portable.zip",
+        "file": "PrivacyGuard-40.4.6-macOS-arm64-portable.zip",
+        "size": 317285043,
+        "sha256": "84c36b93deb37c9178d478a1645165e351e1daddec19eb64e921e3c29a986983",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.6/PrivacyGuard-40.4.6-macOS-arm64-portable.zip",
         "published_at": "2026-12-29",
-        "release_tag": "v40.4.5"
+        "release_tag": "v40.4.6"
       }
     }
   },
   "releases": [
+    {
+      "tag": "v40.4.6",
+      "published_at": "2026-12-29",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ]
+    },
     {
       "tag": "v40.4.5",
       "published_at": "2026-12-29",
@@ -97,6 +105,23 @@
     }
   ],
   "updates": [
+    {
+      "tag": "v40.4.6",
+      "published_at": "2026-12-29",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "title": "去水印提速，检查页外证号",
+      "notes": [
+        "打开 PDF 后发现疑似水印，会提示你选择。点“是，去水印”才检查全文。原件不变，支持撤销。",
+        "斜排姓名和证号可按组去除，连同纸面外的副本一起检查。界面按可见位置计数。",
+        "保护正文标题和独立编号。页外残片或隐藏内容无法安全分离时，保留相关页面并提示复核。",
+        "旧版处理过敏感水印的文件，建议从原件重新检查。正文中的姓名和证号仍要另行脱敏。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.6"
+    },
     {
       "tag": "v40.4.5",
       "published_at": "2026-12-29",
