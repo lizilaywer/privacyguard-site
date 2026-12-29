@@ -2,29 +2,37 @@
   "_comment": "由 tools/sync_releases.py 从 GitHub Releases 和 CHANGELOG.md 生成，不要手工编辑。",
   "source": "https://github.com/lizilaywer/PrivacyGuard/releases",
   "latest": {
-    "tag": "v40.4.4",
-    "published_at": "2026-12-28",
-    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.4",
+    "tag": "v40.4.5",
+    "published_at": "2026-12-29",
+    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.5",
     "assets": {
       "windows_x64": {
-        "file": "PrivacyGuard-v40.4.4-Windows-Portable.zip",
-        "size": 371721882,
-        "sha256": "0420b9b5212167d471fc520447dbf837ac20ac265b81f0bffd6bd645c16f7f81",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.4/PrivacyGuard-v40.4.4-Windows-Portable.zip",
-        "published_at": "2026-12-28",
-        "release_tag": "v40.4.4"
+        "file": "PrivacyGuard-v40.4.5-Windows-Portable.zip",
+        "size": 371762724,
+        "sha256": "a0d559fdc177810acee1453cdbb0878772934dadf448b3fc89a3a64edb34002c",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.5/PrivacyGuard-v40.4.5-Windows-Portable.zip",
+        "published_at": "2026-12-29",
+        "release_tag": "v40.4.5"
       },
       "macos_arm64": {
-        "file": "PrivacyGuard-40.4.4-macOS-arm64-portable.zip",
-        "size": 317232905,
-        "sha256": "2ae63f990ee1936bd4e97642f43371ea9e3e0cb7852bbb4b8bc3609c40d3f946",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.4/PrivacyGuard-40.4.4-macOS-arm64-portable.zip",
-        "published_at": "2026-12-28",
-        "release_tag": "v40.4.4"
+        "file": "PrivacyGuard-40.4.5-macOS-arm64-portable.zip",
+        "size": 317272444,
+        "sha256": "223ab5e342c8f265d50ce409752d6aa8c07f82cdf4393f8ad62a741cdd03d6b7",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.5/PrivacyGuard-40.4.5-macOS-arm64-portable.zip",
+        "published_at": "2026-12-29",
+        "release_tag": "v40.4.5"
       }
     }
   },
   "releases": [
+    {
+      "tag": "v40.4.5",
+      "published_at": "2026-12-29",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ]
+    },
     {
       "tag": "v40.4.4",
       "published_at": "2026-12-28",
@@ -89,6 +97,23 @@
     }
   ],
   "updates": [
+    {
+      "tag": "v40.4.5",
+      "published_at": "2026-12-29",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "title": "签字与淡章复核，清除遮罩下的绘图线条",
+      "notes": [
+        "开启 PDF 的“印章”和“签名手印”后，扫描时会补查淡红圆章和签字栏笔迹。单击建议看原图，检查章圈、签字两端和旁边的字。橙框确认后才遮住。",
+        "印章、手印与相交的关键词可以分别复核。修正签名、手印和文字重叠时连成大框的问题。遇到检测异常会列出未检查完的页。",
+        "修复部分 PDF 在遮罩下仍保留签名或印章绘图线条的问题。图形难以分离或图片倾斜时，会提示将受影响页转成图片。转图后该页不能选字。",
+        "灰黑手印、骑缝章和模糊笔迹仍可能漏掉，红色图标也可能被误判。请手工补框并重开成品核对。旧版导出过敏感矢量签章的，建议从原件重新处理。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.5"
+    },
     {
       "tag": "v40.4.4",
       "published_at": "2026-12-28",

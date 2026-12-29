@@ -65,8 +65,8 @@
         <h1>更新记录</h1>
         <p>每次升级改了什么，哪些地方需要留意，都可以在这里查到。</p>
         <div class="updates-actions">
-          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.4</span></a>
-          <a class="update-link" data-rel="latest-anchor" href="#v40-4-4">查看本次更新 ↓</a>
+          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.5</span></a>
+          <a class="update-link" data-rel="latest-anchor" href="#v40-4-5">查看本次更新 ↓</a>
         </div>
       </div>
       <figure class="proof">
@@ -97,11 +97,22 @@
       <p class="visually-hidden" role="status" id="filter-status"></p>
       <div class="timeline">
         <!-- timeline -->
+        <article class="update-entry" id="v40-4-5" data-kind="release">
+          <div class="update-date"><time datetime="2026-12-29">2026-12-29</time><a href="#v40-4-5">v40.4.5</a></div>
+          <div class="update-body">
+            <div>
+              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <h3>签字与淡章复核，清除遮罩下的绘图线条</h3>
+              <ul><li>开启 PDF 的“印章”和“签名手印”后，扫描时会补查淡红圆章和签字栏笔迹。单击建议看原图，检查章圈、签字两端和旁边的字。橙框确认后才遮住。</li><li>印章、手印与相交的关键词可以分别复核。修正签名、手印和文字重叠时连成大框的问题。遇到检测异常会列出未检查完的页。</li><li>修复部分 PDF 在遮罩下仍保留签名或印章绘图线条的问题。图形难以分离或图片倾斜时，会提示将受影响页转成图片。转图后该页不能选字。</li><li>灰黑手印、骑缝章和模糊笔迹仍可能漏掉，红色图标也可能被误判。请手工补框并重开成品核对。旧版导出过敏感矢量签章的，建议从原件重新处理。</li></ul>
+              <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.5" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+            </div>
+          </div>
+        </article>
         <article class="update-entry" id="v40-4-4" data-kind="release">
           <div class="update-date"><time datetime="2026-12-28">2026-12-28</time><a href="#v40-4-4">v40.4.4</a></div>
           <div class="update-body">
             <div>
-              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <div class="update-meta"><span>正式发布</span>Windows · macOS</div>
               <h3>扫描件抗水印补查与原图确认</h3>
               <ul><li>照常扫描或全文搜索。遇到可能受水印干扰的文字，软件会在本机限量补读，打开 PDF 时不启动 OCR。</li><li>有漏读时，点“脱敏复核 → 本页抗水印补查”。对照原图橙框确认后才会遮罩。跨行词分段核对，替换文字只写一次。</li><li>对同一关键词重查时，待确认的补读项会跟随本次替换内容。恢复已排除的补读项后，仍须核对原图再确认。</li><li>补查保留扫描底图。深色水印、重叠笔画和同名文字仍可能漏读或误读。请手工补框并重开导出文件核对。</li></ul>
               <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.4" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
