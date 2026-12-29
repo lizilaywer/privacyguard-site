@@ -18,6 +18,8 @@
 
 ### 新增
 
+- 软件 v40.4.5 更新记录增加签字复核示例。首页说明橙框需要确认，原合同示意图保留手工补框的说明。涉及 `site/index.html`、`site/updates.html`、`site/assets/img/ink-review.png`、`tools/frag_features.html`、`tools/release_pages.py`、`tools/test_sync_releases.py` 和 `docs/DEVLOG.md`。
+
 - 软件 v40.4.4 的更新记录增加「本页抗水印补查」复核栏实图。虚构样页中的橙框只圈住 5000，点击可查看完整复核栏。涉及 `tools/release_pages.py`、`tools/test_sync_releases.py`、`site/assets/img/watermark-review.png`、`site/assets/css/site.css`、四页样式缓存键和 `docs/DEVLOG.md`。
 - 软件 v40.4.3 的更新记录可以切换「打开时」和「去水印后」两张实拍图。首页增加直达对照的入口，说明需要本人确认、可以撤销，原有跨行示例保留。涉及 `tools/frag_features.html`、`tools/release_pages.py`、`tools/test_sync_releases.py`、`site/assets/img/watermark-open.png`、`site/assets/img/watermark-result.png`、`site/assets/css/site.css`、`site/assets/js/site.js`、四个页面与 `docs/DEVLOG.md`。
 

@@ -59,6 +59,20 @@ class SyncTest(unittest.TestCase):
         self.assertIn("复核栏保留选中位置。", history)
         self.assertNotIn("/releases/tag/v40.4.2", history)
 
+    def test_ink_preview_preserves_rollback_and_watermark(self):
+        data = sync.build([release("40.4.5", body="- 签字栏的橙框待确认。"), release("40.4.4")], LOG)
+        page = render("updates", source("updates"), data)
+        self.assertEqual(render("updates", page, data), page)
+        self.assertEqual(page.count('id="v40-4-5"'), 1)
+        self.assertEqual(page.count('href="assets/img/ink-review.png"'), 1)
+        self.assertIn('src="assets/img/watermark-review.png"', page)
+        self.assertIn("虚构示例 · 橙框待确认", page)
+        self.assertTrue((sync.ROOT / "site/assets/img/ink-review.png").is_file())
+        download = render("download", source("download"), data)
+        self.assertIn("releases/tag/v40.4.4", download)
+        for platform in ("win", "mac"):
+            self.assertIn(f'data-rel="version-{platform}">v40.4.5<', download)
+
     def test_watermark_review_preview_preserves_previous_comparison(self):
         data = sync.build([release("40.4.4", body="- 核对橙框后确认。"), release("40.4.3")], LOG)
         page = render("updates", source("updates"), data)

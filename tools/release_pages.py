@@ -41,6 +41,7 @@ NOTES = {
 }
 
 PICTURES = {
+    "v40.4.5": ("ink-review.png", "虚构体验页中的淡章已遮住，签字栏的橙框和右侧放大预览仍待确认", 2193, 1290),
     "v40.4.2": ("scan-direction.png", "横放的虚构扫描页向左转了 90°，两处“凭证”都有绿色边框", 1035, 945),
     "v40.4.1": ("wrap-confirm.png", "扫描件虚构示例，核对两处跨行的“提交”再一起遮住", 834, 579),
     "v40.4.0": ("wrap-review.png", "在复核栏查看跨行姓名的两个位置", 2193, 1305),
@@ -121,6 +122,8 @@ def photo(tag):
         return ""
     name, text, w, h = PICTURES[tag]
     caption = "扫描件虚构示例" if tag in {"v40.4.1", "v40.4.2"} else "功能示意"
+    if tag == "v40.4.5":
+        caption = "虚构示例 · 橙框待确认"
     return f"""<a class="update-photo" href="assets/img/{name}">
               <img loading="lazy" width="{w}" height="{h}" src="assets/img/{name}" alt="{text}">
               <span>{caption} · 点击看大图</span>
