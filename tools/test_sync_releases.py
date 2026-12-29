@@ -59,6 +59,21 @@ class SyncTest(unittest.TestCase):
         self.assertIn("复核栏保留选中位置。", history)
         self.assertNotIn("/releases/tag/v40.4.2", history)
 
+    def test_credential_comparison_and_previous_photos_survive_sync(self):
+        data = sync.build([release("40.4.6", body="- 检查页外姓名和证号。"),
+                           release("40.4.5"), release("40.4.3")], LOG)
+        page = render("updates", source("updates"), data)
+        self.assertEqual(render("updates", page, data), page)
+        self.assertEqual(page.count('id="v40-4-6"'), 1)
+        self.assertEqual(page.count('data-comparison="before"'), 2)
+        for img in ("watermark-before", "watermark-after", "watermark-open",
+                    "watermark-result", "ink-review"):
+            self.assertIn(f'src="assets/img/{img}.png"', page)
+            self.assertTrue((sync.ROOT / f"site/assets/img/{img}.png").is_file())
+        self.assertIn("检查页外姓名和证号", page)
+        for platform in ("win", "mac"):
+            self.assertIn(f'data-rel="version-{platform}">v40.4.6<', render("download", source("download"), data))
+
     def test_ink_preview_preserves_rollback_and_watermark(self):
         data = sync.build([release("40.4.5", body="- 签字栏的橙框待确认。"), release("40.4.4")], LOG)
         page = render("updates", source("updates"), data)

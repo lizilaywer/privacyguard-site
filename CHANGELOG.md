@@ -18,6 +18,8 @@
 
 ### 新增
 
+- 软件 v40.4.6 更新记录增加虚构移交清单的去水印前后对照，首页说明页外副本并链接到对照。涉及 `tools/frag_features.html`、`tools/release_pages.py`、`tools/test_sync_releases.py`、`site/assets/img/watermark-before.png`、`site/assets/img/watermark-after.png`、首页、更新记录和开发日志。下载地址和校验值由正式发布数据同步。
+
 - 软件 v40.4.5 更新记录增加签字复核示例。首页说明橙框需要确认，原合同示意图保留手工补框的说明。涉及 `site/index.html`、`site/updates.html`、`site/assets/img/ink-review.png`、`tools/frag_features.html`、`tools/release_pages.py`、`tools/test_sync_releases.py` 和 `docs/DEVLOG.md`。
 
 - 软件 v40.4.4 的更新记录增加「本页抗水印补查」复核栏实图。虚构样页中的橙框只圈住 5000，点击可查看完整复核栏。涉及 `tools/release_pages.py`、`tools/test_sync_releases.py`、`site/assets/img/watermark-review.png`、`site/assets/css/site.css`、四页样式缓存键和 `docs/DEVLOG.md`。

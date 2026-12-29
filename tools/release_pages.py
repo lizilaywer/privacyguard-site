@@ -103,18 +103,28 @@ def photo(tag):
               <img loading="lazy" width="370" height="860" src="assets/img/watermark-review.png" alt="橙框只圈住金额 5000，核对原图后可确认遮罩或排除">
               <span>虚构示例 · 点击看完整复核栏</span>
             </a>"""
-    if tag == "v40.4.3":
-        return """<div class="update-photo" data-comparison="before">
-              <div class="switcher" role="group" aria-label="切换水印处理前后实图">
+    if tag in {"v40.4.3", "v40.4.6"}:
+        if tag == "v40.4.6":
+            before, after = "watermark-before", "watermark-after"
+            width, height = 1935, 1275
+            opening = "虚构移交清单上有斜排证号，右上方提示是否去除全文水印"
+            result = "去除 16 处可见水印及同组页外文字后，表格、日期和移交说明保留"
+        else:
+            before, after = "watermark-open", "watermark-result"
+            width, height = 1240, 820
+            opening = "虚构会议纪要上有浅蓝色斜排水印，右上方提示是否去除全文水印"
+            result = "同一份虚构纪要，浅蓝色水印消失，三段正文仍在，提示可撤销"
+        return f"""<div class="update-photo" data-comparison="before">
+              <div class="switcher" role="group" aria-label="{tag} 切换水印处理前后实图">
                 <button type="button" data-show="before" aria-pressed="true">打开时</button>
                 <button type="button" data-show="after" aria-pressed="false">去水印后</button>
               </div>
-              <a data-state="before" href="assets/img/watermark-open.png">
-                <img loading="lazy" width="1240" height="820" src="assets/img/watermark-open.png" alt="虚构会议纪要上有浅蓝色斜排水印，右上方提示是否去除全文水印">
+              <a data-state="before" href="assets/img/{before}.png">
+                <img loading="lazy" width="{width}" height="{height}" src="assets/img/{before}.png" alt="{opening}">
                 <span>虚构示例 · 点击放大查看提示</span>
               </a>
-              <a data-state="after" href="assets/img/watermark-result.png">
-                <img loading="lazy" width="1240" height="820" src="assets/img/watermark-result.png" alt="同一份虚构纪要，浅蓝色水印消失，三段正文仍在，提示可撤销">
+              <a data-state="after" href="assets/img/{after}.png">
+                <img loading="lazy" width="{width}" height="{height}" src="assets/img/{after}.png" alt="{result}">
                 <span>虚构示例 · 点击放大查看结果</span>
               </a>
             </div>"""
