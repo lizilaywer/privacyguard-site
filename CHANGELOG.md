@@ -16,6 +16,10 @@
 
 ## 未发布
 
+### 变更
+
+- 2026-12-31 从 GitHub 正式发布同步 v40.4.7 的 Windows x64 和 macOS arm64 下载、摘要和图文记录。经典外观版单独下载，保留 v40.4.6 等历史版本。涉及 `site/assets/data/releases.json`、首页、下载页、更新记录和 `docs/DEVLOG.md`。
+
 ### 新增
 
 - 软件 v40.4.7 首屏可切换复核、提取和截去的清风蓝实拍画面，也能回看旧版配色演示。下载页增加经典界面版入口、两套首页与工作台实拍对照，更新记录可对照提取原文与截去预览。涉及四个页面、`site/assets/img/v40.4.7/`、`site/assets/css/site.css`、`site/assets/js/site.js`、`tools/frag_features.html`、`tools/release_pages.py`、`tools/test_sync_releases.py` 和开发记录。主版本下载、发布日期和校验值仍由公开发布数据生成。

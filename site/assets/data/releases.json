@@ -2,29 +2,37 @@
   "_comment": "由 tools/sync_releases.py 从 GitHub Releases 和 CHANGELOG.md 生成，不要手工编辑。",
   "source": "https://github.com/lizilaywer/PrivacyGuard/releases",
   "latest": {
-    "tag": "v40.4.6",
-    "published_at": "2026-12-29",
-    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.6",
+    "tag": "v40.4.7",
+    "published_at": "2026-12-31",
+    "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.7",
     "assets": {
       "windows_x64": {
-        "file": "PrivacyGuard-v40.4.6-Windows-Portable.zip",
-        "size": 371775884,
-        "sha256": "8562e3a6cd00413a680f724c4c1853db2ba4a28e4908d6cb545350451c1ce4f9",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.6/PrivacyGuard-v40.4.6-Windows-Portable.zip",
-        "published_at": "2026-12-29",
-        "release_tag": "v40.4.6"
+        "file": "PrivacyGuard-v40.4.7-Windows-Portable.zip",
+        "size": 318566334,
+        "sha256": "61b38f2b8aa1145254e851e1029d75539cd60919a22e3c66896f185e5acdd939",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.7/PrivacyGuard-v40.4.7-Windows-Portable.zip",
+        "published_at": "2026-12-31",
+        "release_tag": "v40.4.7"
       },
       "macos_arm64": {
-        "file": "PrivacyGuard-40.4.6-macOS-arm64-portable.zip",
-        "size": 317285043,
-        "sha256": "84c36b93deb37c9178d478a1645165e351e1daddec19eb64e921e3c29a986983",
-        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.6/PrivacyGuard-40.4.6-macOS-arm64-portable.zip",
-        "published_at": "2026-12-29",
-        "release_tag": "v40.4.6"
+        "file": "PrivacyGuard-40.4.7-macOS-arm64-portable.zip",
+        "size": 317469032,
+        "sha256": "e861f9c93dd6e0af5d750290285f563e510bff6027c814419075b2156efb03e8",
+        "url": "https://github.com/lizilaywer/PrivacyGuard/releases/download/v40.4.7/PrivacyGuard-40.4.7-macOS-arm64-portable.zip",
+        "published_at": "2026-12-31",
+        "release_tag": "v40.4.7"
       }
     }
   },
   "releases": [
+    {
+      "tag": "v40.4.7",
+      "published_at": "2026-12-31",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ]
+    },
     {
       "tag": "v40.4.6",
       "published_at": "2026-12-29",
@@ -105,6 +113,23 @@
     }
   ],
   "updates": [
+    {
+      "tag": "v40.4.7",
+      "published_at": "2026-12-31",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "title": "清风蓝工作台，提取和截去看得更清楚",
+      "notes": [
+        "首页、PDF、Word 和设置统一采用清风蓝。小窗口也能从顶栏直接选择提取和截去。",
+        "提取可以分段编排，删页后预览、报告和成品页码保持一致。截去前可查看上下两段的拼接位置，确认后还能撤销。",
+        "加强已有黑框、遮罩下原文和跨行批注的保护。判断斜排水印时同时检查方向、重复间隔与图层，保护表格和同名正文。",
+        "修正规则清空、停用词与 OCR 范围的保存问题。批量 Word 任务保留进度与取消入口。"
+      ],
+      "kind": "release",
+      "url": "https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.7"
+    },
     {
       "tag": "v40.4.6",
       "published_at": "2026-12-29",

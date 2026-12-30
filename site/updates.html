@@ -65,8 +65,8 @@
         <h1>更新记录</h1>
         <p>每次升级改了什么，哪些地方需要留意，都可以在这里查到。</p>
         <div class="updates-actions">
-          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.6</span></a>
-          <a class="update-link" data-rel="latest-anchor" href="#v40-4-6">查看本次更新 ↓</a>
+          <a class="btn btn--primary" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 <span data-rel="version">v40.4.7</span></a>
+          <a class="update-link" data-rel="latest-anchor" href="#v40-4-7">查看本次更新 ↓</a>
         </div>
       </div>
       <figure class="proof">
@@ -97,11 +97,36 @@
       <p class="visually-hidden" role="status" id="filter-status"></p>
       <div class="timeline">
         <!-- timeline -->
+        <article class="update-entry" id="v40-4-7" data-kind="release">
+          <div class="update-date"><time datetime="2026-12-31">2026-12-31</time><a href="#v40-4-7">v40.4.7</a></div>
+          <div class="update-body">
+            <div>
+              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <h3>清风蓝工作台，提取和截去看得更清楚</h3>
+              <ul><li>首页、PDF、Word 和设置统一采用清风蓝。小窗口也能从顶栏直接选择提取和截去。</li><li>提取可以分段编排，删页后预览、报告和成品页码保持一致。截去前可查看上下两段的拼接位置，确认后还能撤销。</li><li>加强已有黑框、遮罩下原文和跨行批注的保护。判断斜排水印时同时检查方向、重复间隔与图层，保护表格和同名正文。</li><li>修正规则清空、停用词与 OCR 范围的保存问题。批量 Word 任务保留进度与取消入口。</li></ul>
+              <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.7" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a> · <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.7-classic" rel="noopener">经典界面版</a>
+            </div>
+            <div class="update-photo" data-comparison="extract">
+              <div class="switcher" role="group" aria-label="切换清风蓝工作台截图">
+                <button type="button" data-show="extract" aria-pressed="true">提取</button>
+                <button type="button" data-show="crop" aria-pressed="false">截去</button>
+              </div>
+              <a data-state="extract" href="assets/img/v40.4.7/extract.webp">
+                <img loading="lazy" width="1440" height="900" src="assets/img/v40.4.7/extract.webp" alt="提取双栏，左侧已有遮罩，右侧仍为授权委托书原文">
+                <span>虚构示例 · 点击查看提取原文提示</span>
+              </a>
+              <a data-state="crop" href="assets/img/v40.4.7/crop.webp">
+                <img loading="lazy" width="1440" height="900" src="assets/img/v40.4.7/crop.webp" alt="截去工作台，拖选红色横带后在右侧查看预计页高和拼接线">
+                <span>虚构示例 · 点击查看拼接预览</span>
+              </a>
+            </div>
+          </div>
+        </article>
         <article class="update-entry" id="v40-4-6" data-kind="release">
           <div class="update-date"><time datetime="2026-12-29">2026-12-29</time><a href="#v40-4-6">v40.4.6</a></div>
           <div class="update-body">
             <div>
-              <div class="update-meta"><span>当前下载</span>Windows · macOS</div>
+              <div class="update-meta"><span>正式发布</span>Windows · macOS</div>
               <h3>去水印提速，检查页外证号</h3>
               <ul><li>打开 PDF 后发现疑似水印，会提示你选择。点“是，去水印”才检查全文。原件不变，支持撤销。</li><li>斜排姓名和证号可按组去除，连同纸面外的副本一起检查。界面按可见位置计数。</li><li>保护正文标题和独立编号。页外残片或隐藏内容无法安全分离时，保留相关页面并提示复核。</li><li>旧版处理过敏感水印的文件，建议从原件重新检查。正文中的姓名和证号仍要另行脱敏。</li></ul>
               <a class="update-source" href="https://github.com/lizilaywer/PrivacyGuard/releases/tag/v40.4.6" rel="noopener">查看发布页<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
