@@ -59,6 +59,34 @@ class SyncTest(unittest.TestCase):
         self.assertIn("复核栏保留选中位置。", history)
         self.assertNotIn("/releases/tag/v40.4.2", history)
 
+    def test_classic_is_separate_and_preserves_the_standard_downloads(self):
+        classic = release("40.4.7", suffix="-classic", published_at="2027-02-01T11:00:00Z")
+        previous = release("40.4.6")
+        current = release("40.4.7", body="- 清风蓝工作台。")
+        old = sync.build([previous], LOG)
+        self.assertEqual(sync.build([classic, previous], LOG), old)
+        data = sync.build([classic, previous, current], LOG, old)
+        self.assertEqual(data, sync.build([current, previous], LOG, old))
+        classic_url = sync.SOURCE_PAGE + "/tag/v40.4.7-classic"
+        history = render("updates", source("updates"), data)
+        self.assertEqual(render("updates", history, data), history)
+        self.assertIn("清风蓝工作台", history)
+        self.assertEqual(history.count(classic_url), 1)
+        self.assertIn('data-comparison="extract"', history)
+        self.assertIn('href="assets/img/watermark-before.png"', history)
+        for name in ("extract", "crop"):
+            path = f"assets/img/v40.4.7/{name}.webp"
+            self.assertIn(f'href="{path}"', history)
+            self.assertTrue((sync.ROOT / "site" / path).is_file())
+        download = render("download", source("download"), data)
+        self.assertIn(classic_url, download)
+        self.assertIn("/releases/tag/v40.4.6", download)
+        for view in ("index", "download"):
+            page = render(view, source(view), data)
+            for pattern in sync.FILES.values():
+                self.assertIn("/download/v40.4.7/" + pattern.format("40.4.7"), page)
+            self.assertNotIn("/download/v40.4.7-classic/", page)
+
     def test_credential_comparison_and_previous_photos_survive_sync(self):
         data = sync.build([release("40.4.6", body="- 检查页外姓名和证号。"),
                            release("40.4.5"), release("40.4.3")], LOG)

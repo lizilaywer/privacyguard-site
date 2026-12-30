@@ -96,6 +96,21 @@ def anchor(tag):
 
 
 def photo(tag):
+    if tag == "v40.4.7":
+        return """<div class="update-photo" data-comparison="extract">
+              <div class="switcher" role="group" aria-label="切换清风蓝工作台截图">
+                <button type="button" data-show="extract" aria-pressed="true">提取</button>
+                <button type="button" data-show="crop" aria-pressed="false">截去</button>
+              </div>
+              <a data-state="extract" href="assets/img/v40.4.7/extract.webp">
+                <img loading="lazy" width="1440" height="900" src="assets/img/v40.4.7/extract.webp" alt="提取双栏，左侧已有遮罩，右侧仍为授权委托书原文">
+                <span>虚构示例 · 点击查看提取原文提示</span>
+              </a>
+              <a data-state="crop" href="assets/img/v40.4.7/crop.webp">
+                <img loading="lazy" width="1440" height="900" src="assets/img/v40.4.7/crop.webp" alt="截去工作台，拖选红色横带后在右侧查看预计页高和拼接线">
+                <span>虚构示例 · 点击查看拼接预览</span>
+              </a>
+            </div>"""
     if tag == "v40.4.4":
         # 只在缩略图里省略复核栏中部空白，点击可查看同一张完整截图。
         return """<a class="update-photo update-photo--review" href="assets/img/watermark-review.png">
@@ -152,6 +167,10 @@ def timeline(data):
         ident = anchor(tag)
         platforms = " · ".join(item["platforms"])
         points = "".join(f"<li>{escape(line)}</li>" for line in item["notes"])
+        alternate = ""
+        if tag == "v40.4.7" and kind == "release":
+            alternate = (f' · <a class="update-source" href="{REPO}/releases/tag/v40.4.7-classic" '
+                         'rel="noopener">经典界面版</a>')
         rows.append(f"""        <article class="update-entry" id="{ident}" data-kind="{kind}">
           <div class="update-date"><time datetime="{day}">{day}</time><a href="#{ident}">{tag}</a></div>
           <div class="update-body">
@@ -159,7 +178,7 @@ def timeline(data):
               <div class="update-meta"><span>{label}</span>{platforms}</div>
               <h3>{escape(item['title'])}</h3>
               <ul>{points}</ul>
-              <a class="update-source" href="{escape(item['url'])}" rel="noopener">{action}<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>
+              <a class="update-source" href="{escape(item['url'])}" rel="noopener">{action}<svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a>{alternate}
             </div>
             {photo(tag)}
           </div>
